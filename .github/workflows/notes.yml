@@ -35,15 +35,15 @@ jobs:
           echo "FORCE_SOURCE_DATE=1" >> "$GITHUB_ENV"
           mkdir -p build/ci
 
-      - name: Compile the complete document
+      - name: Compile the complete document in A4 publication format
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: SnS_Notes.tex
+          root_file: SnS_Notes_A4.tex
           texlive_version: '2026'
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -synctex=0 -outdir=build/ci
 
       - name: Prepare PDF and release metadata
-        run: python3 scripts/release.py prepare build/ci/SnS_Notes.pdf
+        run: python3 scripts/release.py prepare build/ci/SnS_Notes_A4.pdf
 
       - name: Save the compiled document
         uses: actions/upload-artifact@v7
