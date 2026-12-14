@@ -2,6 +2,11 @@
 % The package can also be loaded via the parent path of a chapter.
 \ProvidesPackage{\@currpath sns_notes_styles}[2026/11/11 Signals and Systems Notes Styles]
 
+% Local builds use narrow pages; the publication entry point selects A4.
+\newif\ifnotespublication
+\DeclareOption{publication}{\notespublicationtrue}
+\ProcessOptions\relax
+
 % Packages
 \RequirePackage{graphicx} % Required for inserting images
 \RequirePackage{pgfplots} % Required for signal plots
@@ -17,9 +22,12 @@
 % \RequirePackage{indentfirst} % Required for indenting the first paragraph of a section
 
 % Page geometry
-% \RequirePackage[a4paper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry}
-% Trim 3 cm from each side of A4 while keeping the original 13 cm text width.
-\RequirePackage[paperwidth=15cm,paperheight=29.7cm,top=2cm,bottom=2cm,left=1cm,right=1cm,marginparwidth=2cm]{geometry}
+% Both modes keep a 13 cm text width, so line and page breaks stay consistent.
+\ifnotespublication
+    \RequirePackage[a4paper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry}
+\else
+    \RequirePackage[paperwidth=15cm,paperheight=29.7cm,top=2cm,bottom=2cm,left=1cm,right=1cm,marginparwidth=2cm]{geometry}
+\fi
 
 % Chapter and paragraph headings
 \RequirePackage{titlesec}

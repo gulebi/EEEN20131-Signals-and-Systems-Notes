@@ -25,6 +25,7 @@
 
 # Generated documents (PDF illustrations in images/ remain trackable)
 /SnS_Notes.pdf
+/SnS_Notes_A4.pdf
 /chapters/**/*.pdf
 **/build/
 /dist/
