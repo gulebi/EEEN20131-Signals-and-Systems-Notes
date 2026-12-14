@@ -15,6 +15,6 @@ latexmk -pdf SnS_Notes_A4.tex  # A4, 4 cm side margins and 2 cm top/bottom margi
 
 ## Publish
 
-Work in `dev`, commit and push changes, then open a pull request into `main`. Wait for **Build PDF** to pass and use **Create a merge commit**. Keep the `dev` branch.
+Work in `dev`, commit and push changes, then open a pull request into `main` and use **Create a merge commit**. Keep the `dev` branch. Pushes to `dev` and pull requests do not run GitHub Actions.
 
-GitHub Actions builds the A4 document and publishes it in Releases after merging into `main`. Previous releases remain available; re-running the same commit does not create a duplicate.
+GitHub Actions checks the publication script, builds the A4 document and publishes it in Releases after `main` is updated. Manual workflow runs remain available. Previous releases remain available; re-running the same commit does not create a duplicate.
