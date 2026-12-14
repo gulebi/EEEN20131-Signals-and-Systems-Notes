@@ -1,0 +1,592 @@
+\documentclass[../../SnS_Notes.tex]{subfiles}
+
+\begin{document}
+
+\noteschapter{2}{Signals and their properties in continuous-time domain}
+
+\section{Engineering Context}
+
+Throughout these notes, we will use examples that make each idea easy to understand. Where the connection is helpful, we will relate the topic to the Embedded Systems Buggy Project, including its sensor voltages and motor control signals. Some other examples would be just arbitrary signals, such as a voltage that switches on and off or a signal that oscillates.
+
+\section{Signals in the Time Domain}
+
+By the \textbf{continuous-time domain}, we mean that time is the independent variable and can take any real value ($t\in\mathbb{R}$). The signal has a value at every instant, including between any two moments we choose. The dependent variable is the signal value. For a real-valued signal, this value also belongs to $\mathbb{R}$ ($x(t)\in\mathbb{R}$).
+
+% For example, the buggy's line sensor voltage has a value even between successive readings by the microcontroller.
+
+Now, while writing these notes, I'm also thinking about the \textbf{discrete-time domain} and how it differs from the \textbf{continuous-time domain}. Turns out that the main difference is that in the discrete-time domain, the signal is only defined at discrete time instants (such as $t=0,1,2,\dots$). The signal is not defined between those instants. In CT domain, time can be any real number. In DT domain, an integer index $n$ labels each sample. For samples taken every $T_s$ seconds, the corresponding times are $t=nT_s$, which can be fractional numbers of seconds. The signal value could be real or complex in both domains.
+
+A \textbf{signal} describes how a quantity behaves over time. We write $x$ for the signal itself and $x(t)$ for its value at time $t$.
+
+For a real-valued continuous-time signal, we can write the full definition as:
+\[
+\begin{aligned}
+    x\colon \mathbb{R} &\to \mathbb{R}, \\
+    t &\mapsto x(t).
+\end{aligned}
+\]
+
+The first $\mathbb{R}$ is the domain, so we can choose any real $t$. The second $\mathbb{R}$ is the codomain, so each $x(t)$ is a real number. For a signal with complex values, we write $x\colon\mathbb{R}\to\mathbb{C}$. Time is still real, but the signal value can now have real and imaginary parts.
+
+% \paragraph{Example: Motor Driver Enable Signal}
+%
+% Suppose a GPIO output on the buggy's microcontroller switches from $0\,\mathrm{V}$ to $3.3\,\mathrm{V}$ to enable the motor driver. We set $t=0$ at the switching instant and measure $t$ in seconds. If we model the switch as instantaneous, the GPIO voltage is
+% \[
+% x(t)=
+% \begin{cases}
+%     0\,\mathrm{V}, & t<0,\\
+%     3.3\,\mathrm{V}, & t\geq 0.
+% \end{cases}
+% \]
+%
+% To find the voltage half a second after switching, we use the second case and get $x(0.5)=3.3\,\mathrm{V}$. The voltage jumps at $t=0$, and the signal is continuous-time because it is defined at every real time.
+
+\section{Basic Operations with Signals}
+
+We can obtain a new signal by changing the values of an existing signal or the times at which its features occur. We will use $x(t)$ for the original signal and $y(t)$ for the result.
+
+\subsection{Operations on Signal Values}
+
+\paragraph{Scaling}
+
+To scale a signal by a constant $c$, we multiply its value at every instant by $c$:
+\[
+y(t)=c\,x(t).
+\]
+For $c=2$, a voltage of $0.5\,\mathrm{V}$ becomes $1\,\mathrm{V}$, and a voltage of $1.2\,\mathrm{V}$ becomes $2.4\,\mathrm{V}$. The changes occur at the same times, and the graph becomes twice as tall.
+
+\paragraph{Addition}
+
+To add two signals $x_1$ and $x_2$, we add their values at the same instant:
+\[
+y(t)=x_1(t)+x_2(t).
+\]
+If $x_1(1)=0.8\,\mathrm{V}$ and $x_2(1)=1.2\,\mathrm{V}$, then $y(1)=2\,\mathrm{V}$. We repeat this operation at every time to define the whole output signal.
+
+\paragraph{Multiplication}
+
+We can also multiply the values of two signals at each instant:
+\[
+y(t)=x(t)g(t).
+\]
+For example, let $g(t)$ be an enable signal taking values $0$ and $1$. When $g(t)=1$, the output equals $x(t)$. When $g(t)=0$, the output equals zero. This operation allows the signal through only during selected intervals.
+
+Scaling, addition and multiplication also apply to signals with complex values.
+
+\subsection{Differentiation and Integration}
+
+\paragraph{Differentiation}
+
+We all know (hopefully) that the \textbf{derivative} describes how quickly a signal changes at a certain point in time. We find it by dividing the change in the signal by the elapsed time and taking the limit because the time interval is infinitesimally small and it approaches zero:
+\[
+y(t)=\frac{dx(t)}{dt}
+=\lim_{\Delta t\to 0}\frac{x(t+\Delta t)-x(t)}{\Delta t}.
+\]
+We can also write the derivative as $\dot{x}(t)$. It is defined wherever this limit exists (for example, if the signal jumps abruptly, the derivative does not exist at that point in time).
+
+For example, suppose a voltage rises steadily from $1\,\mathrm{V}$ to $5\,\mathrm{V}$ over $2\,\mathrm{s}$. During the steady rise, its derivative is
+\[
+\frac{dx(t)}{dt}=\frac{5-1}{2}=2\,\mathrm{V/s}.
+\]
+A constant voltage has derivative zero. A falling voltage would have a negative derivative.
+
+\paragraph{Integration}
+
+A simple way to think about the \textbf{integral} is that it accumulates the contributions of a signal over time. Over a short interval, each contribution is approximately the signal value multiplied by this interval's duration. Adding these contributions and taking the limit as the intervals become infinitely small gives the integral.
+
+For example, if an object moves forwards at speed $v(t)$, its distance travelled from time $0$ to time $t$ is:
+\[
+s(t)=\int_0^t v(\tau)\,d\tau.
+\]
+At a constant speed of $2\,\mathrm{m/s}$ for $3\,\mathrm{s}$, we obtain $s(3)=2\times 3=6\,\mathrm{m}$.
+
+The symbol $\tau$ is the time variable used inside the integral. The upper limit $t$ is the moment up to which we accumulate contributions. To include the signal's entire history before $t$, the lecture notes use:
+\[
+y(t)=\int_{-\infty}^t x(\tau)\,d\tau.
+\]
+This expression requires the integral to converge (meaning it has a finite value). For a signal that is zero before $t=0$, we can use the simpler form $\int_0^t x(\tau)\,d\tau$.
+
+\paragraph{Signal Energy}
+
+The \textbf{energy of a signal} is not the same as the physical energy dissipated in a resistor. It is a mathematical quantity that measures its accumulated squared magnitude over time. We use the modulus so that positive and negative signal values both make a positive contribution. We then square it because the power dissipated is proportional to the square of the voltage ($p=v^2/R$). To find the total signal energy, we add these contributions over all time using an integral:
+\[
+E_\infty=\int_{-\infty}^{\infty}|x(t)|^2\,dt.
+\]
+The signal has \textbf{finite energy} when this integral is finite. For a real-valued signal, $|x(t)|^2=x^2(t)$. For a complex-valued signal, $|x(t)|^2=x(t)x^*(t)$, where $x^*(t)$ is the complex conjugate (the same as $x(t)$ but with the sign of the imaginary part reversed).
+
+The units depend on the quantity represented by $x$. For a voltage signal, the result is in $\mathrm{V^2\,s}$. To find the physical energy dissipated in a resistor, we divide this result by the resistance $R$, giving energy in joules.
+
+\paragraph{Average Signal Power}
+
+A signal that continues forever may keep adding energy forever. Its total energy can therefore be infinite, while its average power can still be a finite number.
+
+To find the average signal power, we calculate the signal energy over a chosen time interval and divide it by the duration of that interval. For the interval $[-T,T]$, the duration is $2T$. We then repeat this calculation over longer and longer intervals. If the results approach one number, that number is the average signal power:
+\[
+P_\infty=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x(t)|^2\,dt.
+\]
+Think of a short pulse followed by silence. The pulse contributes a fixed amount of energy. As we keep the signal silent (i.e., $x(t)=0$ for $t>0$), we divide the same energy from a pulse by a longer time, so the average power gets closer to zero. This also happens for any signal with finite total energy, giving $P_\infty=0$.
+
+\paragraph{Root Mean Square}
+
+The \textbf{RMS} value is the square root of the average squared magnitude.
+\[
+x_{\mathrm{RMS}}=\sqrt{P_\infty}.
+\]
+We square the magnitudes, take their mean, and then take the square root. The RMS value has the same units as the original signal.
+
+The RMS value is useful for signals that change sign, such as AC voltages. For example, at your home, you have $240\,\mathrm{V}$ AC voltage. That means that the voltage oscillates between $+240\,\mathrm{V}$ and $-240\,\mathrm{V}$. If you would try and calculate the average voltage over time, you get zero ($V_{\mathrm{avg}}=(240+(-240))/2=0$). But if you calculate the RMS value, you get a sensible value of $240\,\mathrm{V}$.
+
+% \paragraph{Example: Energy and Power in a Resistor}
+%
+% For a voltage $v(t)$ across a resistor of resistance $R>0$, the instantaneous power dissipated as heat is
+% \[
+% p(t)=\frac{v^2(t)}{R}.
+% \]
+% We find the energy dissipated between times $t_1$ and $t_2$ by accumulating this power.
+% \[
+% E=\int_{t_1}^{t_2}p(t)\,dt
+% =\frac{1}{R}\int_{t_1}^{t_2}v^2(t)\,dt.
+% \]
+% The integral of $v^2(t)$ is the voltage signal's energy over this interval, with units $\mathrm{V^2\,s}$. Dividing by $R$ gives the physical energy dissipated in the resistor, in joules.
+%
+% For a constant $2\,\mathrm{V}$ across $10\,\Omega$ for $5\,\mathrm{s}$, the power is $2^2/10=0.4\,\mathrm{W}$ and the energy is $0.4\times 5=2\,\mathrm{J}$.
+
+% \paragraph{Example: RMS Voltage}
+%
+% A repeating voltage spends equal time at $0\,\mathrm{V}$ and $2\,\mathrm{V}$. To find its RMS value, we average the two squared voltage levels and take the square root.
+% \[
+% V_{\mathrm{RMS}}=\sqrt{\frac{0^2+2^2}{2}}
+% =\sqrt{2}\,\mathrm{V}\approx 1.41\,\mathrm{V}.
+% \]
+% Across a resistor $R$, this voltage produces the same average heating power as a constant voltage of $1.41\,\mathrm{V}$, approximately. The average physical power is $V_{\mathrm{RMS}}^2/R$.
+
+\subsection{Transformations of Time}
+
+Changing the expression inside $x(\,\cdot\,)$ changes which part of the original signal we read at time $t$. In the following examples, $t$ is measured in seconds.
+
+\paragraph{Time Shifting}
+
+To delay a signal by $t_0>0$, we use
+\[
+y(t)=x(t-t_0).
+\]
+For example, with $y(t)=x(t-1)$, the output at time $3$ equals the original value at time $2$. Every feature appears one second later. Using $x(t+1)$ makes each feature appear one second earlier.
+
+\paragraph{Time Compression and Expansion}
+
+To change the speed at which the signal's features occur, we multiply time by a positive constant $a$.
+\[
+y(t)=x(at),\qquad a>0.
+\]
+For $a>1$, the signal is compressed in time. For $0<a<1$, it is expanded. For example, $x(2t)$ runs through the original signal twice as quickly, so each feature lasts half as long.
+
+\paragraph{Time Reversal}
+
+Replacing $t$ with $-t$ reflects the signal about $t=0$.
+\[
+y(t)=x(-t).
+\]
+An value originally at time $3$ appears at time $-3$, and the order of values is reversed.
+
+% \paragraph{Pulse Example}
+%
+% Suppose $x(t)=1$ for $2\leq t<4$ and equals zero elsewhere. We can find the new pulse interval by requiring the expression inside $x$ to lie between $2$ and $4$.
+% \[
+% \begin{array}{lll}
+% \text{New signal} & \text{Pulse interval} & \text{Transformation}\\
+% x(t-1) & 3\leq t<5 & \text{Delay by }1\,\mathrm{s}\\
+% x(t+1) & 1\leq t<3 & \text{Advance by }1\,\mathrm{s}\\
+% x(2t) & 1\leq t<2 & \text{Compress by }2\\
+% x(t/2) & 4\leq t<8 & \text{Expand by }2\\
+% x(-t) & -4<t\leq -2 & \text{Reverse time}
+% \end{array}
+% \]
+% For example, $x(2t)$ is nonzero when $2\leq 2t<4$. Dividing by $2$ gives $1\leq t<2$. The pulse keeps its height and lasts half as long.
+
+\paragraph{Combined Transformations}
+
+We can combine scaling and shifting of time in one expression.
+\[
+y(t)=x\bigl(a(t-t_0)\bigr).
+\]
+Imagine a pulse with $x(t)=1$ for $2\leq t<4$ and zero elsewhere. Now consider $y(t)=x\bigl(2(t-1)\bigr)$. To find when $y(t)=1$, we solve:
+\[
+2\leq 2(t-1)<4
+\quad\Longrightarrow\quad
+1\leq t-1<2
+\quad\Longrightarrow\quad
+2\leq t<3.
+\]
+So the new pulse starts at $2\,\mathrm{s}$ and ends at $3\,\mathrm{s}$.
+
+\section{Signal Classes}
+
+We can describe signals by whether they repeat over time and by how their graphs behave when we reflect them about $t=0$.
+
+\subsection{Periodic Signals}
+
+A \textbf{periodic signal} repeats the same pattern after a fixed time interval $T>0$, called its period. Moving forward by one period from any time $t$ gives the same signal value:
+\[
+x(t+T)=x(t)\qquad\text{for every }t.
+\]
+A periodic signal can repeat its pattern after multiple periods, however. For example, if the pattern repeats every two seconds, it also repeats after four, six or eight seconds. The \textbf{fundamental period} $T_0$ is the shortest positive period on the signal.
+
+% For example, imagine a voltage that stays at $+2\,\mathrm{V}$ for one second, then at $-2\,\mathrm{V}$ for the next second. This two-second pattern repeats indefinitely, so $T=2\,\mathrm{s}$.
+%
+% In this example, $T_0=2\,\mathrm{s}$.
+
+A signal that does not repeat with any fixed period is called \textbf{aperiodic}.
+
+% A single isolated pulse is one example.
+
+\paragraph{Energy, Average Power and RMS over One Period}
+
+To find average signal power, we calculate the signal energy over a time interval and divide by the interval's duration. Since each period of a periodic signal is identical, we only need to calculate this for one period:
+\[
+E_{\mathrm{period}}=\int_0^{T_0}|x(t)|^2\,dt,
+\qquad
+P_{\mathrm{avg}}=\frac{E_{\mathrm{period}}}{T_0}.
+\]
+Taking two periods doubles both the energy and the duration, so the average stays the same. This average also equals the long-term average $P_\infty$.
+
+For the voltage alternating between $+2\,\mathrm{V}$ and $-2\,\mathrm{V}$, one period contains one second at each level. Its signal energy over that period is
+\[
+E_{\mathrm{period}}
+=2^2\times 1+(-2)^2\times 1
+=8\,\mathrm{V^2\,s}.
+\]
+Dividing by the two-second period gives
+\[
+P_{\mathrm{avg}}=\frac{8}{2}=4\,\mathrm{V^2}.
+\]
+Over two periods, we obtain $16/4=4$. Over ten periods, we obtain $80/20=4$. Adding more identical repetitions keeps the average at $4\,\mathrm{V^2}$.
+
+The RMS value is the square root of this average.
+\[
+V_{\mathrm{RMS}}=\sqrt{4}\,\mathrm{V}=2\,\mathrm{V}.
+\]
+If every period contributes a positive amount of signal energy and the signal repeats forever, its total energy is infinite. Its average power can still be finite, as in this example.
+
+\subsection{Even and Odd Signals}
+
+\paragraph{Even Signals}
+
+An \textbf{even signal} has matching values at times equally far from zero:
+\[
+x(-t)=x(t)\qquad\text{for every }t.
+\]
+For example, if $x(t)=t^2$, then $x(2)=4$ and $x(-2)=4$.
+
+The same equality holds for every pair $t$ and $-t$. If we fold the graph along the vertical line $t=0$, its two halves would match.
+
+Cosine is also even, as $\cos(-t)=\cos(t)$.
+
+\paragraph{Odd Signals}
+
+An \textbf{odd signal} has opposite values at times equally far from zero.
+\[
+x(-t)=-x(t)\qquad\text{for every }t.
+\]
+For example, if $x(t)=t$, then $x(2)=2$ and $x(-2)=-2$.
+
+The same relationship holds for every pair $t$ and $-t$. If the graph is above zero on one side, it is equally far below zero at the matching time on the other side.
+
+Sine is odd, as $\sin(-t)=-\sin(t)$.
+
+These are two types of symmetry, both are checked around $t=0$. We always compare $t$ with $-t$, even if the graph also has symmetry around another point. Periodicity describes whether the pattern repeats over time, so a signal can be periodic and even, periodic and odd, or neither even nor odd.
+
+\section{Elementary Signals}
+
+Three simple signals will appear frequently in this course. The unit step describes switching something on, the unit impulse describes an idealised instantaneous action, and the complex exponential describes growth, decay and oscillations.
+
+\subsection{Unit Step}
+
+The \textbf{unit step}, written $u(t)$, is zero before $t=0$ and one from $t=0$ onwards:
+\[
+u(t)=
+\begin{cases}
+    0, & t<0,\\
+    1, & t\geq 0.
+\end{cases}
+\]
+It describes something that switches on and stays on. It is also called the Heaviside step function.
+
+\paragraph{Example: Switching a Voltage On}
+
+The signal $5u(t)$ describes a voltage that changes from $0\,\mathrm{V}$ to $5\,\mathrm{V}$ at $t=0$. To switch it on at $t=2\,\mathrm{s}$, we shift the step.
+\[
+x(t)=5u(t-2).
+\]
+The expression inside $u$ becomes zero when $t=2$, so that is when the step switches on. Here and in the following pulse examples, $t$ is measured in seconds.
+
+\paragraph{Example: Switching On and Off}
+
+We can subtract a second step to switch the signal off again.
+\[
+x(t)=5\bigl[u(t-2)-u(t-4)\bigr].
+\]
+The first step adds $5\,\mathrm{V}$ at $t=2$. The second step subtracts $5\,\mathrm{V}$ at $t=4$. We obtain a rectangular pulse lasting two seconds.
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.6\linewidth,
+            height=0.3\linewidth,
+            axis lines=middle,
+            xmin=-0.5, xmax=6.5,
+            ymin=-0.5, ymax=6,
+            xtick={0,2,4,6},
+            ytick={5},
+            xlabel={$t\,(\mathrm{s})$},
+            ylabel={$x(t)\,(\mathrm{V})$}
+        ]
+            \addplot[black, thick] coordinates {
+                (-0.4,0) (2,0) (2,5) (4,5) (4,0) (6.2,0)
+            };
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+
+\subsection{Unit Impulse}
+
+% We can picture the \textbf{unit impulse}, written $\delta(t)$, as an extremely short, tall pulse with an area of one. It is also called the Dirac delta.
+The \textbf{unit impulse}, written $\delta(t)$, describes an idealised action concentrated at a single instant. It is also called the Dirac delta.
+
+\paragraph{Example: Narrowing a Pulse}
+
+To understand it, imagine a rectangular pulse centred at $t=0$. We make it narrower while increasing its height so that its area stays equal to one.
+% \[
+% \begin{array}{c|c|c}
+%     \text{Height} & \text{Width} & \text{Area}\\
+%     \hline
+%     1 & 1 & 1\\
+%     10 & 0.1 & 1\\
+%     100 & 0.01 & 1
+% \end{array}
+% \]
+\begin{center}
+    \pgfplotsset{
+        every axis/.append style={
+            width=\linewidth,
+            height=\linewidth,
+            axis lines=middle,
+            xmin=-0.75, xmax=0.75,
+            ymin=-0.2, ymax=4.5,
+            xtick={-0.5,0.5},
+            ytick={1,2,4},
+            tick label style={font=\footnotesize},
+            xlabel={$t$}
+        }
+    }
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[title={$n=1$}]
+                \addplot[black, thick] coordinates {
+                    (-0.75,0) (-0.5,0) (-0.5,1)
+                    (0.5,1) (0.5,0) (0.75,0)
+                };
+            \end{axis}
+        \end{tikzpicture}
+        \par
+        $1\times 1=1$
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[title={$n=2$}]
+                \addplot[black, thick] coordinates {
+                    (-0.75,0) (-0.25,0) (-0.25,2)
+                    (0.25,2) (0.25,0) (0.75,0)
+                };
+            \end{axis}
+        \end{tikzpicture}
+        \par
+        $2\times (1/2)=1$
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[title={$n=4$}]
+                \addplot[black, thick] coordinates {
+                    (-0.75,0) (-0.125,0) (-0.125,4)
+                    (0.125,4) (0.125,0) (0.75,0)
+                };
+            \end{axis}
+        \end{tikzpicture}
+        \par
+        $4\times (1/4)=1$
+    \end{minipage}
+\end{center}
+The lecture notes describe these pulses using a height $n$ and a width $1/n$, for $n>0$.
+\[
+\delta_n(t)=
+\begin{cases}
+    n, & -1/(2n)\leq t\leq 1/(2n),\\
+    0, & \text{otherwise}.
+\end{cases}
+\]
+Their area is always $n\times(1/n)=1$. As $n$ grows, the pulse becomes taller and narrower while keeping this area.
+
+The unit impulse is the idealisation of this process. Its defining area property is
+\[
+\int_{-\infty}^{\infty}\delta(t)\,dt=1.
+\]
+The word \textbf{unit} refers to its area. On a graph, we draw an impulse as an arrow. A label of $3$ beside the arrow represents $3\delta(t)$, which has area $3$.
+
+We sometimes describe the impulse as infinitely tall and infinitely narrow. Its mathematical meaning comes from how it behaves inside an integral. We cannot treat its height as an ordinary number or calculate its area by multiplying infinity by zero.
+
+\paragraph{Example: Narrowing a Pulse}
+
+Start with a rectangular pulse centred at $t=0$. We want to make it shorter while keeping its area equal to one. Since the area of a rectangle is its height multiplied by its width, making the pulse narrower means making it taller.
+
+We choose a number $n>0$ and set the height to $n$ and the width to $1/n$:
+\[
+\text{Area}=\text{height}\times\text{width}
+=n\times\frac{1}{n}=1.
+\]
+
+For $n=1$, the pulse has height $1$ and width $1$. It extends from $t=-0.5$ to $t=0.5$.
+
+For $n=2$, the pulse is twice as tall and half as wide. Its height is $2$, and it extends from $t=-0.25$ to $t=0.25$, giving a width of $0.5$.
+
+For $n=4$, the height is $4$, and the pulse extends from $t=-0.125$ to $t=0.125$, giving a width of $0.25$.
+
+Because the pulse is centred at zero, half of its width lies on each side of zero. Its endpoints are therefore $-1/(2n)$ and $1/(2n)$. We write this pulse as
+\[
+\delta_n(t)=
+\begin{cases}
+    n, & -1/(2n)\leq t\leq 1/(2n),\\
+    0, & \text{otherwise}.
+\end{cases}
+\]
+
+As we increase $n$, the pulse becomes taller and narrower, but its area stays equal to one:
+\[
+\int_{-\infty}^{\infty}\delta_n(t)\,dt=1.
+\]
+
+The unit impulse $\delta(t)$ represents the ideal limit of this process: the pulse is concentrated at $t=0$ while retaining an area of one. This is why it is called a \textbf{unit} impulse.
+
+\paragraph{Example: Selecting a Function Value}
+
+The shifted impulse $\delta(t-2)$ is located at $t=2$. When we multiply a function $f(t)$ by this impulse and integrate, we obtain the value of $f$ at that instant.
+\[
+\int_{-\infty}^{\infty}f(t)\delta(t-2)\,dt=f(2).
+\]
+This property requires $f$ to be continuous at $t=2$. We can understand it using the narrow pulses above. Across a sufficiently narrow pulse, $f(t)$ is close to $f(2)$, so the integral approaches $f(2)$ multiplied by the pulse's unit area.
+
+For example, if $f(t)=t^2$, then
+\[
+\int_{-\infty}^{\infty}t^2\delta(t-2)\,dt=2^2=4.
+\]
+More generally, an impulse at $t=t_0$ selects $f(t_0)$. This is called the \textbf{sifting property}.
+\[
+\int_{-\infty}^{\infty}f(t)\delta(t-t_0)\,dt=f(t_0).
+\]
+
+\paragraph{Relationship with the Unit Step}
+
+If we accumulate the area of the unit impulse, we have accumulated zero before it occurs and one after it occurs. This produces the unit step. For $t\neq 0$, we can write
+\[
+u(t)=\int_{-\infty}^{t}\delta(\tau)\,d\tau.
+\]
+In the other direction, we can describe the step's instantaneous change using an impulse.
+\[
+\frac{du(t)}{dt}=\delta(t).
+\]
+The step is constant on either side of zero, so its ordinary derivative there is zero. At the jump itself, its ordinary derivative is undefined. The equation above uses a generalised derivative, which allows an impulse to represent the entire change at that instant.
+
+\subsection{Complex Exponential}
+
+A \textbf{complex exponential} combines changes in magnitude with oscillation. We first look at these two behaviours separately.
+
+\paragraph{Example: Exponential Growth and Decay}
+
+The real exponential $x(t)=e^{-t}$ decreases as time increases.
+\[
+\begin{array}{c|c}
+    t & e^{-t}\text{, approximately}\\
+    \hline
+    0 & 1\\
+    1 & 0.37\\
+    2 & 0.14\\
+    3 & 0.05
+\end{array}
+\]
+This describes gradual decay. The signal $e^t$ grows instead.
+
+In general, we write a real exponential as $e^{\sigma t}$. The constant $\sigma$ determines how its magnitude changes.
+\begin{itemize}
+    \item If $\sigma<0$, the signal decays.
+    \item If $\sigma>0$, the signal grows.
+    \item If $\sigma=0$, its value stays at one.
+\end{itemize}
+
+\paragraph{Oscillation}
+
+By Euler's formula, the complex exponential $e^{j\omega t}$ can be written as
+\[
+e^{j\omega t}=\cos(\omega t)+j\sin(\omega t).
+\]
+Its real part is a cosine, and its imaginary part is a sine. Together, they describe a point rotating around a circle of radius one in the complex plane. Its magnitude stays equal to one while its angle changes with time.
+
+The constant $\omega$ is the angular frequency, measured in $\mathrm{rad/s}$. For $\omega>0$, the frequency in hertz and the period are
+\[
+f=\frac{\omega}{2\pi},
+\qquad
+T_0=\frac{1}{f}=\frac{2\pi}{\omega}.
+\]
+\paragraph{Example: One-Hertz Oscillation}
+
+For example, $e^{j2\pi t}$ completes one full rotation each second, so its frequency is $1\,\mathrm{Hz}$. At $t=0$, its value is $1$. After a quarter of a second, it is $j$, and after half a second, it is $-1$.
+
+For negative $\omega$, the rotation reverses direction and its frequency is $|\omega|/(2\pi)$. For $\omega=0$, the signal stays at one.
+
+\paragraph{Combining Magnitude Changes and Oscillation}
+
+We introduce a complex constant $s=\sigma+j\omega$ and split its exponential into two factors.
+\[
+x(t)=e^{st}
+=e^{(\sigma+j\omega)t}
+=e^{\sigma t}e^{j\omega t}.
+\]
+The factor $e^{\sigma t}$ controls the magnitude, and $e^{j\omega t}$ controls the rotation. Expanding the second factor gives
+\[
+x(t)=e^{\sigma t}\cos(\omega t)
++j\,e^{\sigma t}\sin(\omega t).
+\]
+Both the real and imaginary parts oscillate, with their amplitudes controlled by $e^{\sigma t}$.
+
+\paragraph{Example: Damped Oscillation}
+
+For example, consider
+\[
+x(t)=e^{-t}e^{j2\pi t}
+=e^{-t}\cos(2\pi t)+j\,e^{-t}\sin(2\pi t).
+\]
+The real and imaginary parts oscillate while their amplitudes decrease. In the complex plane, the point rotates while moving towards zero.
+
+\paragraph{Time Constant}
+
+For $\sigma\neq 0$, we define the time constant as
+\[
+\tau=\frac{1}{|\sigma|}.
+\]
+For a decaying exponential, after one time constant the magnitude is $1/e\approx 0.37$ times its previous value. For a growing exponential, it is multiplied by $e\approx 2.72$.
+
+\paragraph{Example: Calculating the Time Constant}
+
+For example, $e^{-2t}$ has $\tau=0.5\,\mathrm{s}$. Every half-second, its magnitude falls to about $37\%$ of the value it had at the start of that half-second.
+
+\paragraph{Writing Sine and Cosine Using Exponentials}
+
+We can rearrange Euler's formula to express sine and cosine as combinations of complex exponentials.
+\[
+\cos(\omega t)=\frac{e^{j\omega t}+e^{-j\omega t}}{2}.
+\]
+\[
+\sin(\omega t)=\frac{e^{j\omega t}-e^{-j\omega t}}{2j}.
+\]
+These expressions will help us describe more complicated signals using oscillations at different frequencies.
+
+\end{document}

@@ -1,0 +1,249 @@
+\documentclass[../../SnS_Notes.tex]{subfiles}
+
+\begin{document}
+
+\noteschapter{1}{Introduction}
+
+\section{Complex Numbers}
+
+\subsection{Introduction}
+
+We write a complex number $z$ in terms of its real and imaginary parts:
+\[
+z = x + jy.
+\]
+
+Where:
+\begin{itemize}
+    \item $x$ is the real part of the complex number
+    \item $y$ is the imaginary part of the complex number
+    \item $j$ is the imaginary unit, defined by the property that $j = \sqrt{-1}$
+\end{itemize}
+
+To plot $z$ in the complex plane, we use its real part $x$ as the horizontal coordinate and its imaginary part $y$ as the vertical coordinate.
+
+\subsection{Polar Form of a Complex Numbers}
+
+To describe $z$ by its distance from the origin and its angle, we write it in polar form:
+\[
+z = r e^{j\theta}.
+\]
+
+Where:
+\begin{itemize}
+    \item $r$ is the magnitude (or modulus) of the complex number
+    \item $\theta$ is the phase (or argument) of the complex number
+    \item $j$ is the imaginary unit, defined by the property that $j = \sqrt{-1}$
+\end{itemize}
+
+The complex number $z$ in polar form can be visualized as a point in the complex plane, with the magnitude $r$ representing the distance from the origin to the point, and the phase $\theta$ representing the angle between the positive real axis (the horizontal axis) and the line connecting the origin to the point.
+
+\subsection{Modulus of a Complex Number}
+
+To find the modulus (or magnitude) of $z=x+jy$, we calculate its distance from the origin:
+\[
+|z| = \sqrt{x^2 + y^2}.
+\]
+
+To get the complex conjugate of $z=x+jy$, we change the sign of its imaginary part, giving $z^*=x-jy$. When we multiply $z$ by $z^*$, the imaginary terms cancel:
+\[
+z z^* = (x + jy)(x - jy) = x^2 + y^2.
+\]
+
+We can therefore find the modulus by taking the square root of $zz^*$:
+\[
+|z| = \sqrt{z z^*} = \sqrt{(x + jy)(x - jy)} = \sqrt{x^2 + y^2}.
+\]
+For non-real $z$, we have $|z|^2\neq z^2$.
+
+\subsection{Phase of a Complex Number}
+
+When $x>0$, we find the phase (or argument) of $z=x+jy$ by taking the arctangent of $y/x$:
+\[
+\theta = \tan^{-1}\left(\frac{y}{x}\right).
+\]
+
+Where:
+\begin{itemize}
+    \item $\theta$ is the phase (or argument) of the complex number
+    \item $x$ is the real part of the complex number
+    \item $y$ is the imaginary part of the complex number
+\end{itemize}
+
+The arctangent returns an angle in $(-\frac{\pi}{2},\frac{\pi}{2})$. To find the phase in any quadrant or on either axis, we use the signs of $x$ and $y$ to select the appropriate case:
+\[
+\theta = \left\{\begin{array}{lll}
+\tan^{-1}(y/x), & \text{if } x>0 \text{ and } y\geq 0 & \text{(Quadrant I)} \\
+\tan^{-1}(y/x)+\pi, & \text{if } x<0 \text{ and } y\geq 0 & \text{(Quadrant II)} \\
+\tan^{-1}(y/x)-\pi, & \text{if } x<0 \text{ and } y<0 & \text{(Quadrant III)} \\
+\tan^{-1}(y/x), & \text{if } x>0 \text{ and } y<0 & \text{(Quadrant IV)} \\
+\pi/2, & \text{if } x=0 \text{ and } y>0 & \text{(positive vertical axis)} \\
+-\pi/2, & \text{if } x=0 \text{ and } y<0 & \text{(negative vertical axis)} \\
+\text{undefined}, & \text{if } x=0 \text{ and } y=0 & \text{(origin)}
+\end{array}\right. .
+\]
+
+\paragraph{Calculating the Phase Example}
+
+For $z=-3+4j$, we have $x=-3$ and $y=4$. Since $x<0$ and $y>0$, the point lies in the second quadrant, so its phase is between $90^\circ$ and $180^\circ$.
+
+First, we evaluate the arctangent of $y/x$:
+\[
+\alpha = \tan^{-1}\left(\frac{y}{x}\right) = \tan^{-1}\left(-\frac{4}{3}\right) \approx -53.13^\circ.
+\]
+
+To get the phase in the second quadrant, we add $180^\circ$ to $\alpha$:
+\[
+\theta = \alpha + 180^\circ \approx -53.13^\circ + 180^\circ = 126.87^\circ.
+\]
+
+We can also find the phase with $\operatorname{atan2}$, which uses the signs of $x$ and $y$ to determine the quadrant:
+\[
+\theta = \operatorname{atan2}(y,x).
+\]
+
+\section{Definite Integrals over an Infinite Interval}
+
+An integral with an infinite bound is called an \textbf{improper integral}. To evaluate it, we replace the infinite bound with a finite cutoff. Then we calculate the integral once as a function of the cutoff, and after that we take the limit as the cutoff moves farther away.
+
+To evaluate a one-sided integral with a fixed endpoint $t_0$, we use a cutoff at $T$ or $-T$ and take the limit as $T\to\infty$:
+\[
+\int_{t_0}^{\infty} f(t)\,dt = \lim_{T\to\infty}\int_{t_0}^{T} f(t)\,dt, \qquad \int_{-\infty}^{t_0} f(t)\,dt = \lim_{T\to\infty}\int_{-T}^{t_0} f(t)\,dt.
+\]
+The integral \textbf{converges} if the limit exists and is finite. Otherwise, it \textbf{diverges}.
+
+\paragraph{Exponential Example}
+
+We first evaluate the integral up to a finite cutoff $T$:
+\[
+\int_0^T e^{-t}\,dt = \left[-e^{-t}\right]_0^T = 1-e^{-T}.
+\]
+Since $e^{-T}=1/e^T$ approaches zero, we obtain the improper integral by taking the limit:
+\[
+\int_0^\infty e^{-t}\,dt = \lim_{T\to\infty}(1-e^{-T}) = 1.
+\]
+
+\paragraph{Example with a Square Root}
+
+We first evaluate the integral up to the cutoff $T$:
+\[
+\int_0^T \left(1-\frac{t}{\sqrt{t^2+1}}\right)\,dt = \left[t-\sqrt{t^2+1}\right]_0^T = 1+T-\sqrt{T^2+1}.
+\]
+Both $T$ and $\sqrt{T^2+1}$ grow without bound. To see what happens to their difference, we multiply $T-\sqrt{T^2+1}$ by $(T+\sqrt{T^2+1})/(T+\sqrt{T^2+1})$:
+\[
+T-\sqrt{T^2+1} = \frac{T^2-(T^2+1)}{T+\sqrt{T^2+1}} = -\frac{1}{T+\sqrt{T^2+1}}.
+\]
+The denominator grows without bound, so the fraction approaches zero and the improper integral equals $1$.
+
+To estimate the size of the fraction at a finite cutoff, we use $\sqrt{T^2+1}>T$ for $T>0$. The denominator is therefore greater than $2T$, so the magnitude of the fraction is less than $1/(2T)$. For example, if $T>500$, then $2T>1000$, so the magnitude is less than $0.001$.
+
+\subsection{Two Infinite Bounds}
+
+To evaluate an integral with two infinite bounds, we split it at a finite point, such as $t=0$. If both halves converge separately, we add their values:
+\[
+\int_{-\infty}^{\infty} f(t)\,dt = \int_{-\infty}^{0} f(t)\,dt + \int_0^{\infty} f(t)\,dt.
+\]
+For $f(t)\geq 0$, increasing $T$ in the symmetric interval $[-T,T]$ adds nonnegative area at both ends. For a function that changes sign, the two sides may cancel. For example, $\int_{-T}^{T}\sin t\,dt=0$ for every $T$, while $\int_0^T\sin t\,dt=1-\cos T$ oscillates between $0$ and $2$. The right-hand integral therefore diverges, so the ordinary improper integral over the whole real line also diverges.
+
+\section{Integration of Trigonometric Functions}
+
+\subsection{Exponentials}
+
+To integrate $e^{at}$ with $a\neq 0$, we divide by $a$ to cancel the factor that appears when we differentiate $e^{at}$:
+\[
+\int e^{at}\,dt = \frac{e^{at}}{a}+C, \qquad a\neq 0.
+\]
+When $a=0$, the integrand is $1$ and its antiderivative is $t+C$.
+
+\subsection{Sine and Cosine}
+
+To find the antiderivatives, we use the fact that differentiating $-\cos t$ gives $\sin t$ and differentiating $\sin t$ gives $\cos t$:
+\[
+\int \sin t\,dt = -\cos t+C, \qquad \int \cos t\,dt = \sin t+C.
+\]
+
+\subsection{Exponential Times Sine or Cosine}
+
+To integrate an exponential times a cosine or sine, we use integration by parts. For real constants $a$ and $b$ with $a^2+b^2>0$, we obtain the cosine integral:
+\[
+\int e^{at}\cos(bt)\,dt = \frac{e^{at}}{a^2+b^2}\bigl(a\cos(bt)+b\sin(bt)\bigr)+C.
+\]
+Using the same method for the sine integral, we obtain:
+\[
+\int e^{at}\sin(bt)\,dt = \frac{e^{at}}{a^2+b^2}\bigl(a\sin(bt)-b\cos(bt)\bigr)+C.
+\]
+
+\subsection{Powers of Sine and Cosine}
+
+\paragraph{When the power of sine or cosine is odd}
+
+To prepare for a substitution, we keep one sine or cosine factor and rewrite the remaining even power using $\sin^2 t+\cos^2 t=1$.
+
+For an odd power of sine, we set $u=\cos t$ and replace $\sin t\,dt$ with $-du$:
+\[
+\int \sin^n t\,dt = \int (1-\cos^2 t)^{(n-1)/2}\sin t\,dt
+= -\int (1-u^2)^{(n-1)/2}\,du.
+\]
+For an odd power of cosine, we set $u=\sin t$ and replace $\cos t\,dt$ with $du$:
+\[
+\int \cos^n t\,dt = \int (1-\sin^2 t)^{(n-1)/2}\cos t\,dt
+= \int (1-u^2)^{(n-1)/2}\,du.
+\]
+After integrating in $u$, we substitute back to write the result in terms of $t$.
+
+\paragraph{When the power of sine or cosine is even}
+
+To reduce an even power, we replace a squared sine or cosine with an expression involving $\cos(2t)$:
+\[
+\sin^2 t = \frac{1-\cos(2t)}{2}, \qquad \cos^2 t = \frac{1+\cos(2t)}{2}.
+\]
+We repeat this step as needed to remove the remaining powers.
+
+\paragraph{Fourth Power of Sine Example}
+
+To integrate $\sin^4 t$, we square the identity for $\sin^2 t$ and expand the brackets. We replace $\cos^2(2t)$ with $(1+\cos(4t))/2$, then integrate each term:
+\[
+\int \sin^4 t\,dt = \frac{1}{4}\int (1-\cos(2t))^2\,dt = \frac{3t}{8}-\frac{\sin(2t)}{4}+\frac{\sin(4t)}{32}+C.
+\]
+
+\subsection{Reduction Formulas}
+
+To lower an integer power $n\geq 2$ by two, we use integration by parts. For sine, we obtain:
+\[
+\int \sin^n t\,dt = -\frac{\sin^{n-1}t\cos t}{n}+\frac{n-1}{n}\int \sin^{n-2}t\,dt.
+\]
+For cosine, we obtain:
+\[
+\int \cos^n t\,dt = \frac{\cos^{n-1}t\sin t}{n}+\frac{n-1}{n}\int \cos^{n-2}t\,dt.
+\]
+We repeat the reduction until the remaining integral has power $0$ or $1$.
+
+\subsection{Products of Sine and Cosine Powers}
+
+To integrate a product $\sin^n t\cos^m t$, we choose the method based on which powers are odd or even.
+\begin{itemize}
+    \item If $n$ is odd, we keep one $\sin t$ and rewrite the remaining sine factors using $\sin^2 t=1-\cos^2 t$. We set $u=\cos t$ to replace $\sin t\,dt$ with $-du$.
+    \item If $m$ is odd, we keep one $\cos t$ and rewrite the remaining cosine factors using $\cos^2 t=1-\sin^2 t$. We set $u=\sin t$ to replace $\cos t\,dt$ with $du$.
+    \item If both powers are even, we apply the power-reduction identities repeatedly.
+\end{itemize}
+
+\paragraph{Product of Sine and Cosine Powers Example}
+
+To integrate $\sin^3 t\cos^2 t$, we keep one $\sin t$ and replace $\sin^2 t$ with $1-\cos^2 t$. We set $u=\cos t$, replace each $\cos t$ with $u$, and write $\sin t\,dt$ as $-du$:
+\[
+\int \sin^3 t\cos^2 t\,dt = \int (1-\cos^2 t)\cos^2 t\sin t\,dt = -\int (u^2-u^4)\,du.
+\]
+Then we integrate the polynomial and substitute $\cos t$ back for $u$:
+\[
+\int \sin^3 t\cos^2 t\,dt = -\frac{u^3}{3}+\frac{u^5}{5}+C = -\frac{\cos^3 t}{3}+\frac{\cos^5 t}{5}+C.
+\]
+
+\subsection{Euler's Formula}
+
+To express sine and cosine in terms of complex exponentials, we use Euler's formula:
+\[
+e^{jt} = \cos t+j\sin t, \qquad \cos t = \frac{e^{jt}+e^{-jt}}{2}, \qquad \sin t = \frac{e^{jt}-e^{-jt}}{2j}.
+\]
+To integrate a product or power of sines and cosines, we use the identities above to replace each sine and cosine in the integrand with complex exponentials. We then expand the brackets and integrate each term separately. Finally, we use the same identities in reverse to write the result in terms of sines and cosines.
+
+\end{document}

@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+% The package can also be loaded via the parent path of a chapter.
+\ProvidesPackage{\@currpath sns_notes_styles}[2026/11/11 Signals and Systems Notes Styles]
+
+% Packages
+\RequirePackage{graphicx} % Required for inserting images
+\RequirePackage{pgfplots} % Required for signal plots
+\pgfplotsset{compat=1.18}
+\RequirePackage{float} % Required for specifying the position of figures
+\RequirePackage[justification=centering]{caption} % Required for caption customization
+\RequirePackage{amsmath} % Required for mathematical equations
+\RequirePackage{amsfonts}
+\RequirePackage{hhline} % Required for double horizontal lines in tables
+\RequirePackage{multirow} % Required for multi-row cells in tables
+\RequirePackage{enumitem} % Required for customizing lists
+\RequirePackage[skip=6pt,indent=0pt]{parskip} % Required for customizing paragraph spacing
+% \RequirePackage{indentfirst} % Required for indenting the first paragraph of a section
+
+% Page geometry
+% \RequirePackage[a4paper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry}
+% Trim 3 cm from each side of A4 while keeping the original 13 cm text width.
+\RequirePackage[paperwidth=15cm,paperheight=29.7cm,top=2cm,bottom=2cm,left=1cm,right=1cm,marginparwidth=2cm]{geometry}
+
+% Chapter and paragraph headings
+\RequirePackage{titlesec}
+
+\titleformat{\chapter}[hang]
+{\normalfont\LARGE\bfseries\raggedright}
+{\thechapter}
+{1em}
+{}
+
+\titlespacing*{\chapter}{0pt}{0pt}{2ex}
+
+\titleformat{\paragraph}[block]
+{\normalfont\normalsize\bfseries}
+{\theparagraph}
+{1em}
+{}
+
+\titlespacing*{\paragraph}
+{0pt}
+{1ex}
+{0.5em}
+
+% Lists
+\setlist[itemize]{
+    noitemsep,
+    topsep=0pt,
+    partopsep=0pt,
+    before={\vspace{-\parskip}}
+}
+
+\endinput

@@ -1,0 +1,78 @@
+{
+    "editor.wordWrap": "on",
+    // "editor.defaultFormatter": "James-Yu.latex-workshop",
+
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.recipe.default": "lastUsed",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (pdflatex)",
+            "tools": ["latexmk"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-cd",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-halt-on-error",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "-auxdir=%AUXDIR%",
+                "-emulate-aux-dir",
+                "%DOC%"
+            ]
+        }
+    ],
+
+    // "latex-workshop.formatting.latex": "latexindent",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.showContextMenu": true,
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    // "latex-workshop.view.pdf.zoom": "1.1",
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+    "latex-workshop.latex.outDir": "%DIR%",
+    "latex-workshop.latex.auxDir": "%DIR%/build",
+
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "jsonc": false,
+        "markdown": true,
+        "scminput": false,
+        "latex": true
+    },
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "editor.inlineSuggest.enabled": true,
+
+    // Disable Copilot suggestions in JSONC configuration files, including this file.
+    "[jsonc]": {
+        "editor.inlineSuggest.enabled": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+    },
+
+    "files.associations": {
+        "*.sty": "latex"
+    },
+
+    "[latex]": {
+        "editor.autoIndent": "full",
+        "editor.formatOnSave": false
+    },
+
+    "editor.folding": true,
+    "editor.showFoldingControls": "always",
+    "latex-workshop.view.outline.sections": [
+        "part",
+        "chapter",
+        "section",
+        "subsection",
+        "subsubsection",
+        "paragraph",
+        "subparagraph"
+    ]
+}

@@ -1,0 +1,34 @@
+# LaTeX build artifacts
+*.aux
+*.auxlock
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.out
+*.log
+*.toc
+
+# Synctex files
+*.synctex.gz
+*.synctex(busy)
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local UoM source documents
+/material/
+
+# Local reference PDFs
+/examples/
+
+# Generated documents (PDF illustrations in images/ remain trackable)
+/SnS_Notes.pdf
+/chapters/**/*.pdf
+**/build/
+/dist/
+
+# Python helpers
+__pycache__/
+*.pyc

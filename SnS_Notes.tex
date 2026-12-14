@@ -1,0 +1,42 @@
+\documentclass{report}
+\usepackage{sns_notes_styles}
+\usepackage{subfiles}
+
+\graphicspath{{images/}}
+
+\title{Signals and Systems Notes}
+\author{Gleb Ivanov}
+\date{\today}
+
+% Keep the chapter number from the lecture notes in both build modes.
+\newcommand{\noteschapter}[2]{%
+    \setcounter{chapter}{\numexpr#1-1\relax}%
+    \chapter{#2}%
+}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\subfile{chapters/01-introduction/01-introduction}
+
+% Continuous-time domain
+\subfile{chapters/02-continuous-time-signals/02-continuous-time-signals}
+\subfile{chapters/03-continuous-time-systems/03-continuous-time-systems}
+\subfile{chapters/04-memoryless-circuits/04-memoryless-circuits}
+\subfile{chapters/05-dynamical-systems-in-circuit-analysis/05-dynamical-systems-in-circuit-analysis}
+\subfile{chapters/06-continuous-time-lti-systems/06-continuous-time-lti-systems}
+\subfile{chapters/07-continuous-time-fourier-transform/07-continuous-time-fourier-transform}
+\subfile{chapters/08-laplace-transform/08-laplace-transform}
+\subfile{chapters/09-circuit-analysis-in-the-laplace-domain/09-circuit-analysis-in-the-laplace-domain}
+\subfile{chapters/10-dynamic-behaviour-of-opamps/10-dynamic-behaviour-of-opamps}
+\subfile{chapters/11-dynamic-behaviour-of-a-dc-motor/11-dynamic-behaviour-of-a-dc-motor}
+
+% Discrete-time domain
+\subfile{chapters/12-discrete-time-signals-and-systems/12-discrete-time-signals-and-systems}
+\subfile{chapters/13-discrete-time-fourier-transform/13-discrete-time-fourier-transform}
+\subfile{chapters/14-z-transform/14-z-transform}
+
+\end{document}
