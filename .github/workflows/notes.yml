@@ -2,8 +2,6 @@ name: Build and publish notes
 
 on:
   push:
-    branches: [dev, main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -11,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: notes-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: notes-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
