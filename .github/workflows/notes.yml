@@ -50,7 +50,7 @@ jobs:
         with:
           name: notes-pdf
           path: |
-            dist/Signals-and-Systems.pdf
+            dist/Signals-and-Systems-Notes.pdf
             dist/notes-release.json
           if-no-files-found: error
           retention-days: 7

@@ -2,7 +2,7 @@
 
 Personal LaTeX study notes for EEEN20131 at the University of Manchester, by Gleb Ivanov.
 
-[Download the latest PDF](https://github.com/gulebi/EEEN20131-Signals-and-Systems-Notes/releases/latest/download/Signals-and-Systems.pdf) · [All releases](https://github.com/gulebi/EEEN20131-Signals-and-Systems-Notes/releases)
+[Download the latest PDF](https://github.com/gulebi/EEEN20131-Signals-and-Systems-Notes/releases/latest/download/Signals-and-Systems-Notes.pdf) · [All releases](https://github.com/gulebi/EEEN20131-Signals-and-Systems-Notes/releases)
 
 ## Build
 

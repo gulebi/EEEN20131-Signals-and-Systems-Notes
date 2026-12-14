@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 
-PDF_NAME = "Signals-and-Systems.pdf"
+PDF_NAME = "Signals-and-Systems-Notes.pdf"
 MANIFEST_NAME = "notes-release.json"
 DIST = Path("dist")
 
