@@ -4,8 +4,225 @@
 
 \noteschapter{3}{Systems and their properties in continuous-time domain}
 
-\section{Context}
+% Starting from this chapter, I will provide and explain examples from the lecture notes. The examples would be taken from the end of the corresponding chapter, but I will provide my own explanations and derivations. My goal is to provide a more detailed and intuitive understanding of the concepts presented in the lecture notes.
 
-Starting from this chapter, I will provide and explain examples from the lecture notes. The examples would be taken from the end of the corresponding chapter, but I will provide my own explanations and derivations. My goal is to provide a more detailed and intuitive understanding of the concepts presented in the lecture notes.
+\section{Engineering Context: RC Circuits and Cars}
+
+In Chapter 2, we studied signals themselves. We now look at \textbf{systems} in the form of devices or processes that receive an input signal and produce an output signal. The output depends on both the input and the properties of the system.
+
+\paragraph{Example: An RC Circuit}
+
+Consider a resistor $R$ connected in series with a capacitor $C$. We apply an input voltage $v_{\mathrm{in}}(t)$ across the circuit and measure the output voltage $v_{\mathrm{out}}(t)$ across the capacitor. The RC circuit is the system between these two signals.
+
+\begin{center}
+    \begin{circuitikz}[american resistors, trim left={(0,0)}, trim right={(3.6,0)}]
+        \draw (0,2) to[R, l=$R$, o-*] (2.4,2)
+            to[short, -o] (3.6,2);
+        \draw (0,0) to[short, o-*] (2.4,0)
+            to[short, -o] (3.6,0);
+        \draw (2.4,2) to[C, l_=$C$] (2.4,0) node[ground] {};
+        \node at (-0.35,2) {$+$};
+        \node at (-0.35,0) {$-$};
+        \node at (-0.55,1) {$v_{\mathrm{in}}$};
+        \node at (3.95,2) {$+$};
+        \node at (3.95,0) {$-$};
+        \node at (4.15,1) {$v_{\mathrm{out}}$};
+    \end{circuitikz}
+    % \captionof{figure}{RC circuit with the output voltage measured across the capacitor.}
+    \label{fig:rc-circuit}
+\end{center}
+
+Suppose the capacitor is initially discharged. We suddenly change the input voltage from zero to $5\,\mathrm{V}$ and keep it there. This input is a step. The capacitor voltage does not immediately jump to $5\,\mathrm{V}$. The capacitor charges through the resistor, so its voltage gradually approaches $5\,\mathrm{V}$.
+
+The input changes suddenly, while the output rises gradually. How quickly the output rises depends on $R$ and $C$. The circuit therefore \textbf{transforms an input signal into an output signal}. Its physical behaviour determines its response to the applied voltage.
+
+\paragraph{Example: A Car}
+
+We can also treat a car as a system. The input signal $\alpha(t)$ describes how far the accelerator pedal is pressed at each moment, and the output signal $v(t)$ describes the car's speed at each moment.
+
+If we suddenly press the pedal farther down and hold it there, the pedal position changes immediately, but the car's speed does not. The car takes time to accelerate. As with the RC circuit, a sudden change in the input can produce a gradual change in the output.
+
+% \begin{center}
+%     \begin{tikzpicture}[trim left={(0,0)}, trim right={(11,0)}]
+%         \node at (1.4,2.2) {\textbf{Input}};
+%         \node at (5.5,2.2) {\textbf{System}};
+%         \node at (9.6,2.2) {\textbf{Output}};
+%         \node[align=center, text width=2.6cm] (pedal) at (1.4,0.7)
+%             {Press the pedal\\farther down};
+%         \node[align=center, text width=2.6cm] (speed) at (9.6,0.7)
+%             {Speed increases\\gradually};
+%         \begin{scope}[shift={(3.9,0.2)}, line join=round]
+%             \draw[thick, fill=white]
+%                 (0,0.15) -- (0,0.95) -- (0.28,0.95)
+%                 -- (0.55,1.45) -- (1.45,1.45) -- (2.05,0.85)
+%                 -- (2.85,0.85) -- (3.20,0.65) -- (3.20,0.15) -- cycle;
+%             \draw (0.50,0.95) -- (0.68,1.30)
+%                 -- (1.00,1.30) -- (1.00,0.95) -- cycle;
+%             \draw (1.14,0.95) -- (1.14,1.30)
+%                 -- (1.40,1.30) -- (1.75,0.95) -- cycle;
+%             \draw[thick, fill=white] (0.55,0.15) circle (0.28);
+%             \draw[thick, fill=white] (2.65,0.15) circle (0.28);
+%         \end{scope}
+%         \draw[->, thick] (pedal.east) -- (3.65,0.7);
+%         \draw[->, thick] (7.35,0.7) -- (speed.west);
+%         \node at (1.4,-0.55) {$\alpha(t)$};
+%         \node at (5.5,-0.55) {Car};
+%         \node at (9.6,-0.55) {$v(t)$};
+%     \end{tikzpicture}
+% \end{center}
+
+\paragraph{The Input-Output View}
+
+The circuit and the car are physically different, but in both cases we study how the output depends on the input. We represent this relationship with a block:
+\[
+\text{input signal}
+\;\longrightarrow\;
+\boxed{\text{system}}
+\;\longrightarrow\;
+\text{output signal}.
+\]
+This simplified view is called an \textbf{abstraction}. We temporarily set aside the internal details and focus on the relationship between input and output. It lets us use the same methods to study electrical, mechanical and other systems, even though their physical behaviour may differ.
+
+\section{Systems and Their Representation}
+
+To describe how a system transforms an input signal $x$ into an output signal $y$, we write:
+\[
+y=Sx.
+\]
+We read this as ``apply the system $S$ to the signal $x$ to obtain the signal $y$.'' The notation $Sx$ means applying an operation to a signal. We need the rule of the system to know what operation to perform. For example, a system that doubles its input has the rule $y(t)=2x(t)$.
+
+The symbol $x$ represents the whole signal, while $x(t)$ is its value at a particular time. Thus, $y=Sx$ describes a transformation of the whole signal, and a rule such as $y(t)=2x(t)$ tells us how to calculate individual output values.
+
+The lecture notes this notation ia mentioned:
+\[
+S:X\to Y.
+\]
+Here, $X$ is the set of allowed input signals and $Y$ is the set of output signals. The system takes a signal from $X$ and produces a signal in $Y$. We will usually use the shorter notation $y=Sx$.
+
+\paragraph{Example: Time Reversal}
+
+The time-reversal system $B$ produces the output:
+\[
+y(t)=x(-t).
+\]
+To find the output at time $t$, we look at the input at time $-t$. For example, $y(3)=x(-3)$ and $y(-3)=x(3)$. The graph is reflected around $t=0$.
+
+Consider the input used in the lecture notes:
+\begin{center}
+    \begin{minipage}[c]{0.44\linewidth}
+        \[
+        x(t)=
+        \begin{cases}
+            1, & -1\leq t<1,\\
+            2-t, & 1\leq t<2,\\
+            0, & \text{otherwise}.
+        \end{cases}
+        \]
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.48\linewidth}
+        \centering
+        \pgfplotsset{
+            every axis/.append style={
+                width=\linewidth, height=3cm,
+                axis lines=middle,
+                xmin=-2.6, xmax=2.6,
+                ymin=-0.2, ymax=1.4,
+                xtick={-2,-1,1,2}, ytick={1},
+                xlabel={$t$}
+            }
+        }
+        \begin{tikzpicture}[trim axis left, trim axis right]
+            \begin{axis}[title={$x(t)$}]
+                \addplot[black, thick] coordinates {(-2.5,0) (-1,0)};
+                \addplot[black, thick] coordinates {(-1,1) (1,1) (2,0) (2.5,0)};
+                \addplot[black, only marks, mark=*, mark size=1.5pt]
+                    coordinates {(-1,1)};
+                \addplot[black, only marks, mark=*, mark size=1.5pt,
+                    mark options={fill=white}] coordinates {(-1,0)};
+            \end{axis}
+        \end{tikzpicture}
+        \par
+        \begin{tikzpicture}[trim axis left, trim axis right]
+            \begin{axis}[title={$y(t)=x(-t)$}]
+                \addplot[black, thick] coordinates {(-2.5,0) (-2,0) (-1,1) (1,1)};
+                \addplot[black, thick] coordinates {(1,0) (2.5,0)};
+                \addplot[black, only marks, mark=*, mark size=1.5pt]
+                    coordinates {(1,1)};
+                \addplot[black, only marks, mark=*, mark size=1.5pt,
+                    mark options={fill=white}] coordinates {(1,0)};
+            \end{axis}
+        \end{tikzpicture}
+    \end{minipage}
+\end{center}
+% The two graphs use the same scales. The falling section on the right of $x(t)$ becomes a rising section on the left of $y(t)$, and the jump at $t=-1$ moves to $t=1$.
+The input $x(t)$ stays at one from $t=-1$ to $t=1$, then falls linearly to zero at $t=2$. To find the output $y(t)$ at $t=-1.5$, we evaluate the input at $t=1.5$:
+\[
+y(-1.5)=x(1.5)=2-1.5=0.5.
+\]
+In the other half of the graph, we obtain:
+\[
+y(1.5)=x(-1.5)=0.
+\]
+This output signal is written as $y=Bx$.
+
+\paragraph{Example: Integration}
+
+The integration system $I$ produces the output:
+\[
+y(t)=\int_{-\infty}^{t}x(\tau)\,d\tau.
+\]
+The output tells us how much signed area under the input has accumulated up to the current time. Positive parts add area and negative parts subtract it. The variable $\tau$ runs through the earlier times inside the integral, while the upper limit $t$ tells us where to stop.
+
+Using the same input as above, no area accumulates before $t=-1$. From $t=-1$ to $t=1$, the input is one, so the accumulated area grows with the width of the interval. From $t=1$ to $t=2$, the falling input adds a triangular area.
+\begin{center}
+    \begin{minipage}[c]{0.58\linewidth}
+        \[
+        \begin{array}{c|c|c}
+            \text{Time} & \text{Accumulated area} & \text{Output}\\
+            \hline
+            -1 & 0 & y(-1)=0\\
+            0 & 1\times1 & y(0)=1\\
+            1 & 1+1\times1 & y(1)=2\\
+            2 & 2+\frac{1}{2}\times1\times1 & y(2)=2.5
+        \end{array}
+        \]
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.38\linewidth}
+        \centering
+        \begin{tikzpicture}[trim axis left, trim axis right]
+            \begin{axis}[
+                width=\linewidth, height=3.8cm,
+                title={$y(t)$},
+                axis lines=middle,
+                xmin=-2.2, xmax=3.2,
+                ymin=-0.2, ymax=3,
+                xtick={-1,0,1,2,3}, ytick={1,2,2.5},
+                xlabel={$t$}
+            ]
+                \addplot[black, thick] coordinates {(-2,0) (-1,0) (1,2)};
+                \addplot[black, thick, domain=1:2, samples=50]
+                    {0.5+2*x-0.5*x^2};
+                \addplot[black, thick] coordinates {(2,2.5) (3,2.5)};
+                \addplot[black, only marks, mark=*, mark size=1.5pt]
+                    coordinates {(-1,0) (0,1) (1,2) (2,2.5)};
+            \end{axis}
+        \end{tikzpicture}
+    \end{minipage}
+\end{center}
+After $t=2$, the input is zero, so no further area is added. The output stays at $2.5$ because the area already accumulated is still included in the integral. A zero input at the current time therefore does not necessarily mean a zero output. We write this system as $y=Ix$.
+
+\paragraph{Example: Differentiation}
+
+The differentiation system $D$ produces the output:
+\[
+y(t)=\frac{dx(t)}{dt}.
+\]
+On each smooth part of the input, the output tells us how quickly the input changes. A constant input gives zero output, a rising input gives positive output, and a falling input gives negative output. A steeper slope gives a larger output magnitude. At jumps, we use impulse terms as described in Chapter 2.
+
+For example, if $x(t)=3t$, the input increases by three units per unit of time, so the output is constant:
+\[
+y(t)=\frac{d}{dt}(3t)=3.
+\]
+We write this system as $y=Dx$.
 
 \end{document}
