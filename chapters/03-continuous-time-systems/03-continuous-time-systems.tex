@@ -99,6 +99,8 @@ S:X\to Y.
 \]
 Here, $X$ is the set of allowed input signals and $Y$ is the set of output signals. The system takes a signal from $X$ and produces a signal in $Y$. We will usually use the shorter notation $y=Sx$.
 
+Many systems studied in this course are described by differential equations with constant parameters. These equations relate the input, the output and their derivatives. The following examples show some simpler rules that a system can apply to a signal.
+
 \paragraph{Example: Time Reversal}
 
 The time-reversal system $B$ produces the output:
@@ -163,6 +165,24 @@ In the other half of the graph, we obtain:
 \[
 y(1.5)=x(-1.5)=0.
 \]
+
+To describe the whole output, we replace the time argument by $-t$ in both the formulas and their interval conditions. We first make the substitution, then simplify the expressions and rearrange the intervals:
+\[
+y(t)=x(-t)=
+\begin{cases}
+    1, & -1\leq -t<1,\\
+    2-(-t), & 1\leq -t<2,\\
+    0, & \text{otherwise}
+\end{cases}
+=
+\begin{cases}
+    1, & -1<t\leq 1,\\
+    2+t, & -2<t\leq -1,\\
+    0, & \text{otherwise}.
+\end{cases}
+\]
+The falling part of the input becomes $2-(-t)=t+2$. To rearrange the interval conditions, we multiply by $-1$ and reverse the inequality signs. The input is zero at all other corresponding times.
+
 This output signal is written as $y=Bx$.
 
 \paragraph{Example: Integration}
@@ -209,7 +229,28 @@ Using the same input as above, no area accumulates before $t=-1$. From $t=-1$ to
         \end{tikzpicture}
     \end{minipage}
 \end{center}
-After $t=2$, the input is zero, so no further area is added. The output stays at $2.5$ because the area already accumulated is still included in the integral. A zero input at the current time therefore does not necessarily mean a zero output. We write this system as $y=Ix$.
+After $t=2$, the input is zero, so no further area is added. The output stays at $2.5$ because the area already accumulated is still included in the integral. A zero input at the current time therefore does not necessarily mean a zero output.
+
+To obtain a formula for every time, we calculate the accumulated area on each interval. Before $t=-1$, it is zero. For $-1\leq t<1$, the input is one, so:
+\[
+y(t)=\int_{-1}^{t}1\,d\tau=t+1.
+\]
+For $1\leq t<2$, we already have an area of two from the earlier interval. We add the area under the falling part up to the current time:
+\[
+y(t)=2+\int_1^t(2-\tau)\,d\tau=2+\left[2\tau-\frac{\tau^2}{2}\right]_1^t=\frac{1}{2}+2t-\frac{t^2}{2}.
+\]
+Once $t=2$ is reached, all the area has been included. Combining the intervals gives:
+\[
+y(t)=
+\begin{cases}
+    0, & t<-1,\\
+    t+1, & -1\leq t<1,\\
+    \tfrac{1}{2}+2t-\tfrac{t^2}{2}, & 1\leq t<2,\\
+    \tfrac{5}{2}, & t\geq 2.
+\end{cases}
+\]
+
+We write this system as $y=Ix$.
 
 \paragraph{Example: Differentiation}
 
@@ -223,6 +264,123 @@ For example, if $x(t)=3t$, the input increases by three units per unit of time, 
 \[
 y(t)=\frac{d}{dt}(3t)=3.
 \]
+
 We write this system as $y=Dx$.
+
+\section{Interconnection of Systems}
+
+We can build a larger system by connecting simpler systems together. The connection determines which signal each subsystem receives and how we obtain the final output. The three basic connections are series, parallel and feedback.
+
+\subsection{Series Connection}
+
+In a \textbf{series connection}, also called a cascade, the input passes through $S_1$ first. The output of $S_1$ then becomes the input of $S_2$.
+\begin{center}
+    \begin{tikzpicture}[trim left={(0,0)}, trim right={(8,0)}]
+        \node[draw, minimum width=1.4cm, minimum height=0.9cm] (first) at (2.3,0) {$S_1$};
+        \node[draw, minimum width=1.4cm, minimum height=0.9cm] (second) at (5.7,0) {$S_2$};
+        \draw[->] (0,0) -- node[above] {$x$} (first.west);
+        \draw[->] (first.east) -- node[above] {$y_1=S_1x$} (second.west);
+        \draw[->] (second.east) -- node[above] {$y$} (8,0);
+    \end{tikzpicture}
+\end{center}
+To obtain the final output, we apply the two rules in order:
+\[
+y_1=S_1x,\qquad y=S_2y_1=S_2(S_1x).
+\]
+We write the combined system as $S=S_2S_1$. This means applying $S_1$ followed by $S_2$. The system closest to $x$ acts first, which explains the order of the symbols.
+
+\paragraph{Example: Doubling, Then Adding Three}
+
+Suppose $S_1$ doubles its input and $S_2$ adds three to its input. When the input value is four, the first system produces eight and the second produces eleven:
+\[
+4\xrightarrow{S_1}8\xrightarrow{S_2}11.
+\]
+For a general input signal, the output is $y(t)=2x(t)+3$. Reversing the systems gives a different result:
+\[
+4\xrightarrow{S_2}7\xrightarrow{S_1}14.
+\]
+The order of systems can therefore affect the output.
+
+\subsection{Parallel Connection}
+
+In a \textbf{parallel connection}, the same input signal goes to both systems. We then add their outputs at each instant. The circle in the diagram is a summation junction.
+\begin{center}
+    \begin{tikzpicture}[trim left={(0,0)}, trim right={(7.5,0)}]
+        \node[draw, minimum width=1.4cm, minimum height=0.8cm] (upper) at (3,1) {$S_1$};
+        \node[draw, minimum width=1.4cm, minimum height=0.8cm] (lower) at (3,-1) {$S_2$};
+        \node[draw, circle, minimum size=0.45cm, inner sep=0pt] (sum) at (5.5,0) {$+$};
+        \draw (0,0) -- node[above] {$x$} (1,0);
+        \fill (1,0) circle (1.2pt);
+        \draw[->] (1,0) -- (1,1) -- (upper.west);
+        \draw[->] (1,0) -- (1,-1) -- (lower.west);
+        \draw[->] (upper.east) -- node[above] {$y_1$} (5.5,1) -- (sum.north);
+        \draw[->] (lower.east) -- node[below] {$y_2$} (5.5,-1) -- (sum.south);
+        \draw[->] (sum.east) -- node[above] {$y$} (7.5,0);
+    \end{tikzpicture}
+\end{center}
+The output of each branch and the final output are:
+\[
+y_1=S_1x,\qquad y_2=S_2x,\qquad y=y_1+y_2.
+\]
+We define the sum of two systems by this connection and write:
+\[
+y=(S_1+S_2)x,\qquad S=S_1+S_2.
+\]
+
+\paragraph{Example: Applying Both Rules to the Same Input}
+
+Use the same systems as before, with $S_1$ doubling its input and $S_2$ adding three. For an input value of four, both branches receive four. Their outputs are eight and seven, so the final output is:
+\[
+y=8+7=15.
+\]
+The second system receives the original input here. In the series connection, it received the first system's output.
+
+\subsection{Feedback Connection}
+
+In a \textbf{feedback connection}, we return a signal derived from the output to the input side. The system therefore uses information about its own output when determining its response.
+
+For \textbf{negative feedback}, the returned signal is subtracted from the external input. In the diagram, $S_1$ is the forward system and $S_2$ is the feedback system.
+\begin{center}
+    \begin{tikzpicture}[trim left={(0,0)}, trim right={(7.5,0)}]
+        \node[draw, circle, minimum size=0.45cm, inner sep=0pt] (sum) at (1.5,0) {};
+        \node[draw, minimum width=1.6cm, minimum height=0.8cm] (forward) at (4,0) {$S_1$};
+        \node[draw, minimum width=1.6cm, minimum height=0.8cm] (feedback) at (4,-1.7) {$S_2$};
+        \draw[->] (0,0) -- node[above] {$x$} (sum.west);
+        \node at (1.12,0.25) {$+$};
+        \node at (1.15,-0.38) {$-$};
+        \draw[->] (sum.east) -- node[above] {$e$} (forward.west);
+        \draw[->] (forward.east) -- node[above] {$y$} (7.5,0);
+        \fill (6.2,0) circle (1.2pt);
+        \draw[->] (6.2,0) -- (6.2,-1.7) -- (feedback.east);
+        \draw[->] (feedback.west) -- node[below] {$b=S_2y$}
+            (1.5,-1.7) -- (sum.south);
+    \end{tikzpicture}
+\end{center}
+We first identify the returned signal $b$. We subtract it from $x$ to obtain the error $e$, which is the input to $S_1$:
+\[
+b=S_2y,\qquad e=x-b,\qquad y=S_1e.
+\]
+Combining these expressions gives:
+\[
+y=S_1(x-S_2y).
+\]
+The output appears on both sides because the returned signal depends on the output itself.
+
+For \textbf{positive feedback}, we add the returned signal instead:
+\[
+y=S_1(x+S_2y).
+\]
+
+\paragraph{Example: Maintaining a Car's Speed}
+
+Suppose the desired speed is $60\,\mathrm{km/h}$. We measure the current speed and subtract it from the desired speed. This difference is the speed error.
+
+At $50\,\mathrm{km/h}$, the error is $60-50=10\,\mathrm{km/h}$, indicating that the speed should increase. At $70\,\mathrm{km/h}$, it is $60-70=-10\,\mathrm{km/h}$, indicating that the speed should decrease. At the desired speed, the error is zero. A controller uses this error to adjust the action applied to the car.
+
+In this example, $x$ is the desired speed, $y$ is the actual speed, $S_2$ represents the speed sensor, and $S_1$ represents the controller together with the car. The sensor's measurement is returned through the feedback path.
+
+\paragraph{Example: Microphone and Loudspeaker Feedback}
+
+Sound from a loudspeaker can reach a microphone, be amplified and come out of the loudspeaker again. The returned sound adds to the microphone's input, giving positive feedback. With enough amplification around the loop, this can produce a loud whistle. You could have experienced this occasionally during lectures.
 
 \end{document}

@@ -68,6 +68,11 @@
         "editor.formatOnSave": false
     },
 
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "git.smartCommitChanges": "all",
+    "git.postCommitCommand": "push",
+
     "editor.folding": true,
     "editor.showFoldingControls": "always",
     "latex-workshop.view.outline.sections": [
