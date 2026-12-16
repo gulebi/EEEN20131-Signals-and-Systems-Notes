@@ -22,6 +22,21 @@ Where:
 
 To plot $z$ in the complex plane, we use its real part $x$ as the horizontal coordinate and its imaginary part $y$ as the vertical coordinate.
 
+For example, $z=3+j2$ is the point $(3,2)$: three units to the right and two units up. The vertical coordinate is $2$, the coefficient of $j$.
+\begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm, trim left={(-1,0)}, trim right={(4,0)}]
+        \draw[step=1, dotted, thin] (-1,-1) grid (4,3);
+        \draw[->] (-1.2,0) -- (4.6,0) node[right] {Real part};
+        \draw[->] (0,-1.2) -- (0,3.6) node[above] {Imaginary part};
+        \node[below left] at (0,0) {$0$};
+        \draw[dashed] (3,0) -- (3,2) -- (0,2);
+        \node[below] at (3,0) {$3$};
+        \node[left] at (0,2) {$2$};
+        \draw[->, thick] (0,0) -- (3,2);
+        \fill (3,2) circle (2pt) node[above right] {$z=3+j2$};
+    \end{tikzpicture}
+\end{center}
+
 \subsection{Polar Form of a Complex Numbers}
 
 To describe $z$ by its distance from the origin and its angle, we write it in polar form:
@@ -245,5 +260,83 @@ To express sine and cosine in terms of complex exponentials, we use Euler's form
 e^{jt} = \cos t+j\sin t, \qquad \cos t = \frac{e^{jt}+e^{-jt}}{2}, \qquad \sin t = \frac{e^{jt}-e^{-jt}}{2j}.
 \]
 To integrate a product or power of sines and cosines, we use the identities above to replace each sine and cosine in the integrand with complex exponentials. We then expand the brackets and integrate each term separately. Finally, we use the same identities in reverse to write the result in terms of sines and cosines.
+
+\section{Why Complex Exponentials Describe a Circle}
+
+\subsection{Where Euler's Formula Comes From}
+
+The expression $e^{j\theta}$ may look unrelated to a circle. To see the connection, we first need to understand what an imaginary exponent means. It does not mean multiplying $e$ by itself $j\theta$ times.
+
+We can write the exponential as an infinite sum. For real $z$, this gives the usual $e^z$; the same sum defines the exponential for complex $z$:
+\[
+e^z=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\frac{z^4}{4!}+\cdots.
+\]
+Here, the factorial means multiplying the positive integers up to that number, for example $3!=1\times2\times3=6$. The dots mean that the sum continues with higher powers and their factorials.
+
+To find $e^{j\theta}$, we substitute $z=j\theta$. Since $j^2=-1$, the powers of $j$ repeat:
+\[
+j^1=j,\qquad j^2=-1,\qquad j^3=-j,\qquad j^4=1.
+\]
+Using these powers, we obtain:
+\[
+e^{j\theta}
+=1+j\theta-\frac{\theta^2}{2!}-j\frac{\theta^3}{3!}
++\frac{\theta^4}{4!}+j\frac{\theta^5}{5!}-\cdots.
+\]
+We can group the terms without $j$ and the terms with $j$. These are exactly the infinite sums for cosine and sine, with $\theta$ measured in radians:
+\[
+\begin{aligned}
+\cos\theta&=1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots,\\
+\sin\theta&=\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots.
+\end{aligned}
+\]
+This gives \textbf{Euler's formula}:
+\[
+e^{j\theta}=\cos\theta+j\sin\theta.
+\]
+The connection to sine and cosine follows from the calculation above.
+
+\subsection{Why the Point Lies on a Circle}
+
+On the complex plane, $e^{j\theta}$ has horizontal coordinate $\cos\theta$ and vertical coordinate $\sin\theta$. To find its distance from the origin, we use Pythagoras:
+\[
+|e^{j\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1.
+\]
+The coordinates change with $\theta$, but the distance stays equal to one. Therefore, the points lie on a circle of radius one, centred at the origin.
+\begin{center}
+    \begin{tikzpicture}[scale=2.3, trim left={(-1,0)}, trim right={(1,0)}]
+        \draw[->] (-1.3,0) -- (1.5,0) node[right] {Real part};
+        \draw[->] (0,-1.3) -- (0,1.4) node[above] {Imaginary part};
+        \draw[thick] (0,0) circle (1);
+        \node[below left] at (0,0) {$0$};
+        \node[below right] at (1,0) {$1$};
+        \node[below left] at (-1,0) {$-1$};
+        \node[above left] at (0,1) {$j$};
+        \node[below left] at (0,-1) {$-j$};
+        \draw[dashed] (0.8,0) -- (0.8,0.6) -- (0,0.6);
+        \draw[->, thick] (0,0) -- (0.8,0.6)
+            node[midway, above, sloped] {$r=1$};
+        \draw[->] (0.35,0) arc[start angle=0,end angle=36.8699,radius=0.35];
+        \node at (0.48,0.15) {$\theta$};
+        \fill (0.8,0.6) circle (1pt) node[above right] {$e^{j\theta}$};
+    \end{tikzpicture}
+\end{center}
+The angle $\theta$ is measured from the positive horizontal axis to the arrow. The dashed lines show how the point's horizontal and vertical coordinates are read from the axes.
+
+We must distinguish the number itself from its magnitude. For example, $1$, $j$, $-1$ and $-j$ are four different points, but each is one unit from the origin. So $|e^{j\theta}|=1$ does not mean that $e^{j\theta}$ always equals the number $1$.
+
+\subsection{How Time Produces Rotation}
+
+To make the angle change with time, we set $\theta(t)=\omega t$ and obtain $e^{j\omega t}$. Here, $\omega$ tells us how quickly the angle changes, in radians per second. A constant $\omega$ means a constant rotation speed, while the angle $\omega t$ keeps changing as time passes.
+
+At a fixed time, the expression gives one point. As time changes, the point moves around the circle when $\omega\neq0$. The circle is the path through these positions.
+
+\paragraph{Example: One Rotation per Second}
+
+For $e^{j2\pi t}$, we have $\omega=2\pi\,\mathrm{rad/s}$. Since one full turn is $2\pi$ radians, the point makes one rotation per second. After three seconds, it has turned through $2\pi\times3=6\pi$ radians, completing three rotations and returning to $1$:
+\[
+e^{j2\pi\cdot3}=e^{j6\pi}=1.
+\]
+The result $1$ gives the point's position at that moment. It does not give its speed or the distance it has travelled.
 
 \end{document}

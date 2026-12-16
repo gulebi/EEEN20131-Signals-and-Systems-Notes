@@ -327,7 +327,7 @@ x(t)=5\bigl[u(t-2)-u(t-4)\bigr].
 \]
 The first step adds $5\,\mathrm{V}$ at $t=2$. The second step subtracts $5\,\mathrm{V}$ at $t=4$. We obtain a rectangular pulse lasting two seconds.
 \begin{center}
-    \begin{tikzpicture}
+    \begin{tikzpicture}[trim axis left, trim axis right]
         \begin{axis}[
             width=0.6\linewidth,
             height=0.3\linewidth,
@@ -350,8 +350,6 @@ The first step adds $5\,\mathrm{V}$ at $t=2$. The second step subtracts $5\,\mat
 
 % We can picture the \textbf{unit impulse}, written $\delta(t)$, as an extremely short, tall pulse with an area of one. It is also called the Dirac delta.
 The \textbf{unit impulse}, written $\delta(t)$, describes an idealised action concentrated at a single instant. It is also called the Dirac delta.
-
-\paragraph{Example: Narrowing a Pulse}
 
 To understand it, imagine a rectangular pulse centred at $t=0$. We make it narrower while increasing its height so that its area stays equal to one.
 % \[
@@ -379,7 +377,7 @@ To understand it, imagine a rectangular pulse centred at $t=0$. We make it narro
     }
     \begin{minipage}[t]{0.32\linewidth}
         \centering
-        \begin{tikzpicture}
+        \begin{tikzpicture}[trim axis left, trim axis right]
             \begin{axis}[title={$n=1$}]
                 \addplot[black, thick] coordinates {
                     (-0.75,0) (-0.5,0) (-0.5,1)
@@ -392,7 +390,7 @@ To understand it, imagine a rectangular pulse centred at $t=0$. We make it narro
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\linewidth}
         \centering
-        \begin{tikzpicture}
+        \begin{tikzpicture}[trim axis left, trim axis right]
             \begin{axis}[title={$n=2$}]
                 \addplot[black, thick] coordinates {
                     (-0.75,0) (-0.25,0) (-0.25,2)
@@ -405,7 +403,7 @@ To understand it, imagine a rectangular pulse centred at $t=0$. We make it narro
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\linewidth}
         \centering
-        \begin{tikzpicture}
+        \begin{tikzpicture}[trim axis left, trim axis right]
             \begin{axis}[title={$n=4$}]
                 \addplot[black, thick] coordinates {
                     (-0.75,0) (-0.125,0) (-0.125,4)
@@ -425,51 +423,15 @@ The lecture notes describe these pulses using a height $n$ and a width $1/n$, fo
     0, & \text{otherwise}.
 \end{cases}
 \]
-Their area is always $n\times(1/n)=1$. As $n$ grows, the pulse becomes taller and narrower while keeping this area.
-
-The unit impulse is the idealisation of this process. Its defining area property is
+Their area is always $n\times(1/n)=1$. As $n$ grows to infinity, the pulse becomes taller and narrower, but its area stays equal to one:
 \[
 \int_{-\infty}^{\infty}\delta(t)\,dt=1.
 \]
-The word \textbf{unit} refers to its area. On a graph, we draw an impulse as an arrow. A label of $3$ beside the arrow represents $3\delta(t)$, which has area $3$.
-
-We sometimes describe the impulse as infinitely tall and infinitely narrow. Its mathematical meaning comes from how it behaves inside an integral. We cannot treat its height as an ordinary number or calculate its area by multiplying infinity by zero.
-
-\paragraph{Example: Narrowing a Pulse}
-
-Start with a rectangular pulse centred at $t=0$. We want to make it shorter while keeping its area equal to one. Since the area of a rectangle is its height multiplied by its width, making the pulse narrower means making it taller.
-
-We choose a number $n>0$ and set the height to $n$ and the width to $1/n$:
-\[
-\text{Area}=\text{height}\times\text{width}
-=n\times\frac{1}{n}=1.
-\]
-
-For $n=1$, the pulse has height $1$ and width $1$. It extends from $t=-0.5$ to $t=0.5$.
-
-For $n=2$, the pulse is twice as tall and half as wide. Its height is $2$, and it extends from $t=-0.25$ to $t=0.25$, giving a width of $0.5$.
-
-For $n=4$, the height is $4$, and the pulse extends from $t=-0.125$ to $t=0.125$, giving a width of $0.25$.
-
-Because the pulse is centred at zero, half of its width lies on each side of zero. Its endpoints are therefore $-1/(2n)$ and $1/(2n)$. We write this pulse as
-\[
-\delta_n(t)=
-\begin{cases}
-    n, & -1/(2n)\leq t\leq 1/(2n),\\
-    0, & \text{otherwise}.
-\end{cases}
-\]
-
-As we increase $n$, the pulse becomes taller and narrower, but its area stays equal to one:
-\[
-\int_{-\infty}^{\infty}\delta_n(t)\,dt=1.
-\]
-
-The unit impulse $\delta(t)$ represents the ideal limit of this process: the pulse is concentrated at $t=0$ while retaining an area of one. This is why it is called a \textbf{unit} impulse.
+The unit impulse $\delta(t)$ represents the ideal limit of this process. The pulse is concentrated at $t=0$ while retaining an area of one. This is why it is called a \textbf{unit} impulse. On a graph, we draw an impulse as an arrow.
 
 \paragraph{Example: Selecting a Function Value}
 
-The shifted impulse $\delta(t-2)$ is located at $t=2$. When we multiply a function $f(t)$ by this impulse and integrate, we obtain the value of $f$ at that instant.
+The shifted impulse $\delta(t-2)$ is located at $t=2$. When we multiply a function $f(t)$ by this impulse and integrate, we obtain the value of $f$ at that instant:
 \[
 \int_{-\infty}^{\infty}f(t)\delta(t-2)\,dt=f(2).
 \]
@@ -486,34 +448,57 @@ More generally, an impulse at $t=t_0$ selects $f(t_0)$. This is called the \text
 
 \paragraph{Relationship with the Unit Step}
 
-If we accumulate the area of the unit impulse, we have accumulated zero before it occurs and one after it occurs. This produces the unit step. For $t\neq 0$, we can write
+Integrating $\delta(\tau)$ from $-\infty$ to the current time $t$ means counting how much of the impulse's area has been included so far. This gives the \textbf{unit step} before and after the impulse:
 \[
 u(t)=\int_{-\infty}^{t}\delta(\tau)\,d\tau.
 \]
-In the other direction, we can describe the step's instantaneous change using an impulse.
+Before $t=0$, the impulse has not been included, so the integral is zero. After $t=0$, its full area of one has been included. The result then stays at one because no more area is added.
+
+The step is constant before and after the $t=0$, so its derivative is zero there. At $t=0$, it jumps from zero to one. We represent this jump with a unit impulse.
 \[
 \frac{du(t)}{dt}=\delta(t).
 \]
-The step is constant on either side of zero, so its ordinary derivative there is zero. At the jump itself, its ordinary derivative is undefined. The equation above uses a generalised derivative, which allows an impulse to represent the entire change at that instant.
+The ordinary derivative is undefined at the jump itself. Using an impulse to describe the jump is called a generalised derivative. The impulse's area equals the size of the jump, which is one here.
 
 \subsection{Complex Exponential}
 
-A \textbf{complex exponential} combines changes in magnitude with oscillation. We first look at these two behaviours separately.
-
-\paragraph{Example: Exponential Growth and Decay}
-
-The real exponential $x(t)=e^{-t}$ decreases as time increases.
-\[
-\begin{array}{c|c}
-    t & e^{-t}\text{, approximately}\\
-    \hline
-    0 & 1\\
-    1 & 0.37\\
-    2 & 0.14\\
-    3 & 0.05
-\end{array}
-\]
-This describes gradual decay. The signal $e^t$ grows instead.
+The \textbf{real exponential} $x(t)=e^{-t}$ decreases as time increases. The opposite behaviour occurs for $x(t)=e^t$, which grows as time increases.
+\begin{center}
+    \begin{minipage}[t]{0.46\linewidth}
+        \centering
+        \begin{tikzpicture}[trim axis left, trim axis right]
+            \begin{axis}[
+                width=0.8\linewidth, height=0.5\linewidth,
+                title={$x(t)=e^{-t}$},
+                axis lines=left,
+                xmin=0, xmax=3.2,
+                ymin=0, ymax=1.1,
+                xtick={0,1,2,3}, ytick={0,0.5,1},
+                xlabel={$t$}, ylabel={$x(t)$},
+                domain=0:3, samples=100
+            ]
+                \addplot[black, thick] {exp(-x)};
+            \end{axis}
+        \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.46\linewidth}
+        \centering
+        \begin{tikzpicture}[trim axis left, trim axis right]
+            \begin{axis}[
+                width=0.8\linewidth, height=0.5\linewidth,
+                title={$x(t)=e^t$},
+                axis lines=left,
+                xmin=0, xmax=3.2,
+                ymin=0, ymax=22,
+                xtick={0,1,2,3}, ytick={1,10,20},
+                xlabel={$t$}, ylabel={$x(t)$},
+                domain=0:3, samples=100
+            ]
+                \addplot[black, thick] {exp(x)};
+            \end{axis}
+        \end{tikzpicture}
+    \end{minipage}
+\end{center}
 
 In general, we write a real exponential as $e^{\sigma t}$. The constant $\sigma$ determines how its magnitude changes.
 \begin{itemize}
@@ -522,69 +507,73 @@ In general, we write a real exponential as $e^{\sigma t}$. The constant $\sigma$
     \item If $\sigma=0$, its value stays at one.
 \end{itemize}
 
+A \textbf{complex exponential} combines changes in magnitude with oscillation. We first look at these two behaviours separately.
+
 \paragraph{Oscillation}
 
 By Euler's formula, the complex exponential $e^{j\omega t}$ can be written as
 \[
 e^{j\omega t}=\cos(\omega t)+j\sin(\omega t).
 \]
-Its real part is a cosine, and its imaginary part is a sine. Together, they describe a point rotating around a circle of radius one in the complex plane. Its magnitude stays equal to one while its angle changes with time.
+Its real part is a cosine, and its imaginary part is a sine. Together, they describe a point rotating around a circle of radius one in the complex plane. Its magnitude stays equal to one while its angle $\omega t$ changes with time.
 
-The constant $\omega$ is the angular frequency, measured in $\mathrm{rad/s}$. For $\omega>0$, the frequency in hertz and the period are
+The constant $\omega$ is the angular frequency, measured in $\mathrm{rad/s}$. For $\omega>0$, the frequency in hertz and the period are:
 \[
 f=\frac{\omega}{2\pi},
 \qquad
 T_0=\frac{1}{f}=\frac{2\pi}{\omega}.
 \]
-\paragraph{Example: One-Hertz Oscillation}
 
-For example, $e^{j2\pi t}$ completes one full rotation each second, so its frequency is $1\,\mathrm{Hz}$. At $t=0$, its value is $1$. After a quarter of a second, it is $j$, and after half a second, it is $-1$.
+% \paragraph{Example: One-Hertz Oscillation}
 
-For negative $\omega$, the rotation reverses direction and its frequency is $|\omega|/(2\pi)$. For $\omega=0$, the signal stays at one.
+% For $e^{j2\pi t}$, we have $\omega=2\pi\,\mathrm{rad/s}$, giving $f=1\,\mathrm{Hz}$ and $T_0=1\,\mathrm{s}$.
+
+% % For example, $e^{j2\pi t}$ completes one full rotation each second, so its frequency is $1\,\mathrm{Hz}$. At $t=0$, its value is $1$. After a quarter of a second, it is $j$, and after half a second, it is $-1$.
+
+% % For negative $\omega$, the rotation reverses direction and its frequency is $|\omega|/(2\pi)$. For $\omega=0$, the signal stays at one.
 
 \paragraph{Combining Magnitude Changes and Oscillation}
 
-We introduce a complex constant $s=\sigma+j\omega$ and split its exponential into two factors.
+We introduce a complex constant $s=\sigma+j\omega$ and split its exponential into two factors:
 \[
 x(t)=e^{st}
 =e^{(\sigma+j\omega)t}
 =e^{\sigma t}e^{j\omega t}.
 \]
-The factor $e^{\sigma t}$ controls the magnitude, and $e^{j\omega t}$ controls the rotation. Expanding the second factor gives
+The factor $e^{\sigma t}$ controls the magnitude, while $e^{j\omega t}$ controls the rotation. Expanding the second factor gives:
 \[
 x(t)=e^{\sigma t}\cos(\omega t)
 +j\,e^{\sigma t}\sin(\omega t).
 \]
 Both the real and imaginary parts oscillate, with their amplitudes controlled by $e^{\sigma t}$.
 
-\paragraph{Example: Damped Oscillation}
+% \paragraph{Example: Damped Oscillation}
 
-For example, consider
-\[
-x(t)=e^{-t}e^{j2\pi t}
-=e^{-t}\cos(2\pi t)+j\,e^{-t}\sin(2\pi t).
-\]
-The real and imaginary parts oscillate while their amplitudes decrease. In the complex plane, the point rotates while moving towards zero.
+% For example, consider
+% \[
+% x(t)=e^{-t}e^{j2\pi t}
+% =e^{-t}\cos(2\pi t)+j\,e^{-t}\sin(2\pi t).
+% \]
+% The real and imaginary parts oscillate while their amplitudes decrease. In the complex plane, the point rotates while moving towards zero.
 
 \paragraph{Time Constant}
 
-For $\sigma\neq 0$, we define the time constant as
+The \textbf{time constant} for the exponential $e^{\sigma t}$ is defined as:
 \[
-\tau=\frac{1}{|\sigma|}.
+\tau=\frac{1}{|\sigma|},\quad \text{for }\sigma\neq 0.
 \]
 For a decaying exponential, after one time constant the magnitude is $1/e\approx 0.37$ times its previous value. For a growing exponential, it is multiplied by $e\approx 2.72$.
 
-\paragraph{Example: Calculating the Time Constant}
+% \paragraph{Example: Calculating the Time Constant}
 
-For example, $e^{-2t}$ has $\tau=0.5\,\mathrm{s}$. Every half-second, its magnitude falls to about $37\%$ of the value it had at the start of that half-second.
+% For example, $e^{-2t}$ has $\tau=0.5\,\mathrm{s}$. Every half-second, its magnitude falls to about $37\%$ of the value it had at the start of that half-second.
 
 \paragraph{Writing Sine and Cosine Using Exponentials}
 
 We can rearrange Euler's formula to express sine and cosine as combinations of complex exponentials.
 \[
-\cos(\omega t)=\frac{e^{j\omega t}+e^{-j\omega t}}{2}.
-\]
-\[
+\cos(\omega t)=\frac{e^{j\omega t}+e^{-j\omega t}}{2},
+\qquad
 \sin(\omega t)=\frac{e^{j\omega t}-e^{-j\omega t}}{2j}.
 \]
 These expressions will help us describe more complicated signals using oscillations at different frequencies.
