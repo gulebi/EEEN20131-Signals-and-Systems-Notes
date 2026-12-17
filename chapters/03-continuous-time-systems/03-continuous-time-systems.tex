@@ -383,4 +383,331 @@ In this example, $x$ is the desired speed, $y$ is the actual speed, $S_2$ repres
 
 Sound from a loudspeaker can reach a microphone, be amplified and come out of the loudspeaker again. The returned sound adds to the microphone's input, giving positive feedback. With enough amplification around the loop, this can produce a loud whistle. You could have experienced this occasionally during lectures.
 
+\section{System Properties}
+
+Once we know a system's rule, we can ask how it behaves. Does it need information from other times? Can we recover the input from the output? Does changing the time of an experiment change the response? These are separate questions, so we check each property independently.
+
+\subsection{Memoryless Systems}
+
+A system is \textbf{memoryless} if its output at the current time depends only on the input at that same time. To find $y(5)$, for example, we only need $x(5)$. If values of the input at other times are needed, the system has \textbf{memory}.
+
+\paragraph{Example: Gain and Delay}
+
+For the gain system $y(t)=2x(t)$, we calculate the output at $t=5$ using:
+\[
+y(5)=2x(5).
+\]
+No earlier or later input values are needed, so the system is memoryless.
+
+For the delay system $y(t)=x(t-2)$, we instead need:
+\[
+y(5)=x(3).
+\]
+The output depends on an input value from a different time, so the system has memory. The integrator also has memory because its output depends on the area accumulated over earlier times.
+
+\paragraph{Example: Saturation}
+
+A saturation system limits the output to a chosen range. With a limit of one, its rule is:
+\[
+y(t)=
+\begin{cases}
+    -1, & x(t)<-1,\\
+    x(t), & -1\leq x(t)\leq 1,\\
+    1, & x(t)>1.
+\end{cases}
+\]
+An input value of $0.5$ passes through unchanged, while input values of $3$ and $8$ both give an output of $1$. This system is memoryless because the current input value is enough to decide whether to limit the output.
+
+\subsection{Invertibility}
+
+A system is \textbf{invertible} if we can recover the input uniquely from the output. Its inverse system, written $S^{-1}$, undoes its action. Passing a signal through the system and its inverse returns the original signal, in either order:
+\[
+S^{-1}(Sx)=x,\qquad S(S^{-1}y)=y.
+\]
+The notation $S^{-1}$ describes an inverse operation. The combined system has gain one and leaves the signal unchanged.
+
+\paragraph{Example: Undoing a Gain}
+
+If a system multiplies its input by two, its inverse divides by two:
+\[
+x(t)\;\longrightarrow\;2x(t)\;\longrightarrow\;x(t).
+\]
+More generally, the inverse of a gain $k$ is a gain $1/k$, provided $k\neq0$.
+
+\paragraph{Example: Losing Information}
+
+Multiplication by zero is not invertible because every input becomes the same zero output. We cannot determine which input produced it.
+
+The saturation system above is also not invertible over all real input values. Both $3$ and $8$ produce $1$, so an output of $1$ does not uniquely identify the input. The limiting operation has discarded information.
+
+Differentiating an accumulated integral recovers its input on continuous parts of the input signal. To reconstruct a signal from its derivative, we also need its starting value. Different constant signals all have the same zero derivative, so the derivative alone cannot distinguish them.
+
+\subsection{Causality}
+
+A system is \textbf{causal} if the current output can be calculated from present and past input values. A system is \textbf{noncausal} if it needs future input values for at least some times. Future input values are not yet available when a signal is being processed in real time.
+
+Equivalently, if two inputs are identical up to the current time, a causal system must give the same current output for both. A difference in their future input values cannot affect the output now.
+
+\paragraph{Example: Delay and Advance}
+
+The delay $y(t)=x(t-2)$ is causal. At $t=5$, it needs $x(3)$, which is already in the past.
+
+The advance $y(t)=x(t+2)$ is noncausal. At $t=5$, it needs $x(7)$, which has not yet arrived. A delay has memory and is causal, showing that memory and causality are different properties.
+
+\paragraph{Example: Integration and Time Reversal}
+
+The integrator is causal because its upper limit is the current time:
+\[
+y(t)=\int_{-\infty}^{t}x(\tau)\,d\tau.
+\]
+It uses no input values later than $t$. An integral from $t$ to $\infty$ would require future values instead. A system that depends only on future input values is called \textbf{anticausal}.
+
+The time-reversal system $y(t)=x(-t)$ is noncausal. For example:
+\[
+y(-3)=x(3).
+\]
+The output at $t=-3$ requires an input value from the future. For positive $t$, it uses past values, but causality must hold at every time.
+
+Noncausal processing can still be useful for a recorded signal. For example, we can try to reconstruct a damaged part of an audio recording using information from both before and after that part, since the whole recording is already available.
+
+\subsection{Stability}
+
+Stability can refer to different properties of a system. Here, we will discuss three approaches: finite-energy stability, bounded-input bounded-output (BIBO) stability and behaviour after the input is switched off. The first two compare input and output signals, while the third describes the remaining response after the external input has stopped.
+
+% Intuitively, stability concerns whether a response stays controlled after a disturbance. For an equilibrium, staying close after a small disturbance is called stability, while also returning to the equilibrium is called asymptotic stability. A damped pendulum hanging downwards illustrates a response that returns to equilibrium.
+
+\paragraph{Finite-Energy Stability}
+
+A system is \textbf{finite-energy stable} if every allowed input with finite signal energy produces an output with finite signal energy. We express this condition as:
+\[
+\underbrace{\int_{-\infty}^{\infty}|x(t)|^2\,dt}_{E_x}<\infty
+\quad\Longrightarrow\quad
+\underbrace{\int_{-\infty}^{\infty}|y(t)|^2\,dt}_{E_y}<\infty.
+\]
+Finding one allowed finite-energy input that produces infinite output energy is enough to show that a system is not finite-energy stable.
+
+\paragraph{Example: Time Reversal Preserves Energy}
+
+Reflecting a signal in time changes where its values occur, but preserves the total area under its squared magnitude. Therefore, for $y(t)=x(-t)$, we have $E_y=E_x$. A finite-energy input always gives a finite-energy output, so this system is finite-energy stable.
+
+\paragraph{Bounded-Input Bounded-Output (BIBO) Stability}
+
+A system is \textbf{BIBO stable} if every allowed input that stays bounded in magnitude produces an output that also stays bounded in magnitude. A bounded signal has a fixed finite limit on its absolute value over all time. If a finite input bound $M_x$ exists, a finite output bound $M_y$ must also exist:
+\[
+\bigl(|x(t)|\leq M_x\text{ for all }t\bigr)
+\quad\Longrightarrow\quad
+\bigl(|y(t)|\leq M_y\text{ for all }t\bigr).
+\]
+The two bounds do not have to be equal. This definition also covers inputs that continue indefinitely. For example, an input equal to one from $t=0$ onwards is bounded, although it has infinite signal energy. BIBO stability is discussed in more detail later in the Chapter 6 of the lecture notes.
+
+\paragraph{Example: A Fixed Gain Bounds the Output}
+
+For $y(t)=2x(t)$, any input bound $|x(t)|\leq M_x$ gives:
+\[
+|y(t)|=2|x(t)|\leq2M_x.
+\]
+We can therefore choose $M_y=2M_x$, so the system is BIBO stable. The output can be larger than the input while still remaining bounded.
+
+\paragraph{Behaviour After Switching Off the Input}
+
+The lecture notes also discuss a separate description based on inputs that are switched off after a finite time. For an allowed input with $x(t)=0$ after some time $t_0$, there are three possible behaviours of the output:
+\begin{itemize}
+    \item A response that tends to zero corresponds to \textbf{stable} behaviour in this sense.
+    \item A bounded response that does not tend to zero corresponds to \textbf{marginally stable} behaviour.
+    \item An unbounded response indicates \textbf{unstable} behaviour.
+\end{itemize}
+% To call a system stable in this sense, its output must tend to zero after every allowed input is switched off. If all such outputs remain bounded, but some do not tend to zero, the system is marginally stable in this sense.
+
+An output can approach zero and still have infinite total energy if it decreases too slowly. Therefore, checking whether the output approaches zero is different from checking whether its total energy is finite. BIBO stability additionally considers bounded inputs that are never switched off. The behaviour after switching off the input prepares us for the classification by system poles used later in the lecture notes.
+
+\paragraph{Example: The Integrator After a Pulse}
+
+Apply an input equal to one for $0\leq t<1$ and zero elsewhere. Its energy is one. The integrator accumulates an area of one, so after the pulse ends:
+\[
+y(t)=1,\qquad t\geq1.
+\]
+The output stops growing, but does not return to zero. This is the behaviour behind calling the integrator marginally stable in the discussion of switched-off inputs, assuming their accumulated areas are finite.
+
+However, an output that stays at one forever has infinite signal energy:
+\[
+\int_1^{\infty}|1|^2\,dt=\infty.
+\]
+The same example therefore shows that the integrator is not finite-energy stable.
+
+\paragraph{Example: Continued Growth After a Pulse}
+
+For the system $y(t)=t\int_{-\infty}^{t}x(\tau)\,d\tau$, the same pulse leaves an accumulated integral of one. After $t=1$, its output is $y(t)=t$, which keeps growing even though the input is zero. This response is unbounded and also has infinite energy.
+
+\subsection{Time Invariance}
+
+A system is \textbf{time-invariant} if delaying an input simply delays its output by the same amount. Repeating the same experiment later gives the same response, just shifted in time. This must hold for every allowed input and every time shift $t_0$:
+\[
+x(t)\longrightarrow y(t)
+\quad\Longrightarrow\quad
+x(t-t_0)\longrightarrow y(t-t_0).
+\]
+A system that fails this test is \textbf{time-varying}.
+
+\paragraph{Example: A Fixed Gain and a Changing Gain}
+
+For $y(t)=2x(t)$, an input delayed by three seconds produces $2x(t-3)$, which is exactly the original output delayed by three seconds. The system always doubles the input, so it is time-invariant.
+
+For $y(t)=t\,x(t)$, the gain depends on the absolute time. If we delay the input by three seconds, the output is $t\,x(t-3)$. Delaying the original output gives $(t-3)x(t-3)$. These two expressions are not equal, so the system is time-varying.
+
+To check this formally, call the response to the delayed input $z(t)$ and compare it with the delayed original output:
+\[
+\begin{aligned}
+z(t)&=t\,x(t-t_0),\\
+y(t-t_0)&=(t-t_0)x(t-t_0).
+\end{aligned}
+\]
+These expressions are not generally equal, so the system is time-varying.
+
+% \paragraph{How I Understood the Delay}
+
+% I found it helpful to keep the observation time fixed at $t=5$. Let the original input be $x(t)=u(t)$, starting at $t=0$. Its delayed copy $x(t-3)$ starts at $t=3$, so at $t=5$ it has been on for two seconds and its value is $x(2)=1$.
+
+% For the fixed gain, processing this value now or three seconds earlier gives the same result:
+% \[
+% z(5)=2x(2)=2,
+% \qquad
+% y(5-3)=y(2)=2x(2)=2.
+% \]
+
+% For the changing gain, the processing time matters:
+% \[
+% z(5)=5x(2)=5,
+% \qquad
+% y(5-3)=y(2)=2x(2)=2.
+% \]
+% In the first case, the delayed input reaches the system at time five, so the multiplier is five. In the second case, the system calculated the original output at time two, and the delay delivers that saved result at time five.
+
+% Here, $y(2)$ belongs to the original output before adding the delay. It does not mean that the delayed step started at time two or that we are observing it at the instant it starts.
+
+\paragraph{Example: The Integrator is Time-Invariant}
+
+% If $y(t)=\int_{-\infty}^{t}x(\tau)\,d\tau$, we apply the delayed input $x(t-t_0)$ and use the substitution $r=\tau-t_0$:
+% \[
+% \int_{-\infty}^{t}x(\tau-t_0)\,d\tau
+% =\int_{-\infty}^{t-t_0}x(r)\,dr
+% =y(t-t_0).
+% \]
+% The result is exactly the delayed original output. An RC circuit with constant component values is another time-invariant model. If its component values change during operation, its behaviour can become time-varying.
+
+Let $x(t)=u(t)$, so the input becomes one at $t=0$. By $t=2$, the integrator has accumulated an area of two, giving $y(2)=2$. Now delay the input by three seconds. It becomes one at $t=3$, so by $t=5$ it has been on for only two seconds. The accumulated area is again two:
+\[
+\int_{-\infty}^{5}u(\tau-3)\,d\tau
+=\int_3^5 1\,d\tau
+=2
+=y(5-3).
+\]
+The result is exactly the delayed original output. An RC circuit with constant component values is as example of a time-invariant model. If its component values change during operation, its behaviour can become time-varying.
+
+% We are comparing the delayed input accumulated up to time five with the original input accumulated up to time two. The same output value occurs three seconds later. We have shifted the output in time, rather than subtracted three from its value.
+
+\subsection{Linearity}
+
+A \textbf{linear system} satisfies two rules. Scaling an input scales the output by the same factor and adding inputs adds their corresponding outputs. These properties are called \textbf{homogeneity} and \textbf{additivity}:
+\[
+S(kx)=kSx,\qquad S(x_1+x_2)=Sx_1+Sx_2.
+\]
+Together, they give the \textbf{superposition principle}. For any allowed inputs $x_1,x_2$ and real constants $k_1,k_2$, we require:
+\[
+S(k_1x_1+k_2x_2)=k_1Sx_1+k_2Sx_2.
+\]
+If either rule fails, the system is \textbf{nonlinear}. Linearity describes the rule of the system. The input signal itself can have any shape, including a sinusoid.
+
+\paragraph{Example: Gain and Integration}
+
+The gain system $y(t)=2x(t)$ is linear. Multiplying its input by $k$ multiplies its output by $k$, and doubling the sum of two inputs gives the same result as adding their individually doubled values.
+
+The integrator is also linear because we can split the integral of a sum and take constant factors outside:
+\[
+\begin{aligned}
+\int_{-\infty}^{t}\bigl(k_1x_1(\tau)+k_2x_2(\tau)\bigr)\,d\tau
+&=k_1\int_{-\infty}^{t}x_1(\tau)\,d\tau\\
+&\quad+k_2\int_{-\infty}^{t}x_2(\tau)\,d\tau.
+\end{aligned}
+\]
+Since the integrator is both linear and time-invariant, we call it an \textbf{LTI system}.
+
+\paragraph{Example: Squaring and Saturation}
+
+For $y(t)=x^2(t)$, an input value of one produces one. Doubling the input to two produces four, while scaling the original output by two would give two:
+\[
+(2\times1)^2=4\neq2\times1^2=2.
+\]
+The scaling rule fails, so the system is nonlinear.
+
+Saturation is nonlinear for the same reason. With a limit of one, an input of one gives one. Doubling the input still gives one, rather than the two required by the scaling rule. Saturation is therefore a system that is both memoryless and nonlinear.
+
+\paragraph{Questions to Ask About a System}
+
+We can organise the checks using the following questions.
+\begin{center}
+    \begin{tabular}{p{0.26\linewidth}|p{0.66\linewidth}}
+        \textbf{Property} & \textbf{Question}\\
+        \hline
+        Memory & Is the current input value enough to find the current output?\\
+        Invertibility & Can we uniquely recover the input from the output?\\
+        Causality & Do we need any future input values?\\
+        Finite-energy stability & Does every input with finite energy produce an output with finite energy?\\
+        Time invariance & Does shifting the input shift the output by the same amount?\\
+        Linearity & Do scaling and addition of inputs give the same scaling and addition of outputs?
+    \end{tabular}
+\end{center}
+
+\section{Additional Remarks}
+
+\subsection{Formal Definition of a System}
+
+A signal $x$ assigns a value $x(t)$ to each time $t$. A system $S$ takes the whole input signal $x$ and produces another signal $y=Sx$. To define a system more precisely, we can state which input signals are allowed and which set its output signals belong to.
+
+\paragraph{Signals with Finite Total Energy}
+
+The set $L_2$ contains signals whose total signal energy is finite:
+\[
+\int_{-\infty}^{\infty}|x(t)|^2\,dt<\infty.
+\]
+However, restricting our discussion to this set would exclude useful inputs such as a unit step, which continues indefinitely and has infinite total energy.
+
+\paragraph{Energy up to a Finite Time}
+
+The lecture notes use the larger set $L_{2e}$. According to their definition, a signal belongs to this set if its accumulated energy up to every finite time $T$ is finite:
+\[
+\int_{-\infty}^{T}|x(t)|^2\,dt<\infty
+\qquad\text{for every finite }T.
+\]
+The accumulated energy can increase as we move $T$ farther into the future. The requirement is that it remains finite at each finite $T$. The total energy over all time can still be infinite.
+
+\paragraph{Example: A Unit Step}
+
+For $x(t)=u(t)$, the input is zero before $t=0$ and one afterwards. For $T\geq0$, its accumulated energy is:
+\[
+\int_{-\infty}^{T}|u(t)|^2\,dt
+=\int_0^T1\,dt
+=T.
+\]
+By time two, the energy is two; by time one hundred, it is one hundred. Each value is finite. The step therefore belongs to $L_{2e}$, even though its total energy is infinite and it does not belong to $L_2$.
+
+\paragraph{The Input-Output Mapping}
+
+Using this set, the formal system definition in Section 3.8 of the lecture notes is:
+\[
+S:L_{2e}\to L_{2e},\qquad y=Sx.
+\]
+The system accepts signals from $L_{2e}$ and produces signals in $L_{2e}$. Both the input and output must therefore have finite accumulated energy up to every finite time.
+
+This statement specifies the allowed signal sets. It does not establish finite-energy stability, which additionally requires finite total output energy whenever the input has finite total energy.
+
+\paragraph{Example: A Growing Output}
+
+Even the growing signal $y(t)=t\,u(t)$ belongs to $L_{2e}$. For $T\geq0$, its accumulated energy is:
+\[
+\int_{-\infty}^{T}|t\,u(t)|^2\,dt
+=\int_0^Tt^2\,dt
+=\frac{T^3}{3}.
+\]
+This is finite for every finite $T$, although the signal grows without bound as time increases. Allowing signals in $L_{2e}$ therefore lets us include growing outputs when studying unstable systems.
+
 \end{document}

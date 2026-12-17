@@ -83,5 +83,6 @@
         "subsubsection",
         "paragraph",
         "subparagraph"
-    ]
+    ],
+    "cSpell.words": ["anticausal", "BIBO", "Invertibility", "noncausal", "nonlinear"]
 }
