@@ -54,6 +54,10 @@
         "editor.inlineSuggest.enabled": false,
         "github.copilot.nextEditSuggestions.enabled": false
     },
+    "[markdown]": {
+        "editor.inlineSuggest.enabled": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+    },
 
     "files.associations": {
         "*.sty": "latex"
@@ -63,6 +67,11 @@
         "editor.autoIndent": "full",
         "editor.formatOnSave": false
     },
+
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "git.smartCommitChanges": "all",
+    "git.postCommitCommand": "push",
 
     "editor.folding": true,
     "editor.showFoldingControls": "always",
@@ -74,5 +83,6 @@
         "subsubsection",
         "paragraph",
         "subparagraph"
-    ]
+    ],
+    "cSpell.words": ["anticausal", "BIBO", "Invertibility", "noncausal", "nonlinear"]
 }
